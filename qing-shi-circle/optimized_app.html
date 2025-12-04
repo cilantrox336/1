@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青石圈 - 优化版</title>
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/performance.css" as="style">
+    <link rel="preload" href="js/app.js" as="script">
+    <link rel="preload" href="js/performance.js" as="script">
+    
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/performance.css">
+    
+    <!-- 关键CSS内联 -->
+    <style>
+        /* 关键渲染路径CSS */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载指示器 -->
+    <div id="loading-indicator" class="loading-indicator">
+        <div class="loading-spinner"></div>
+        <p>正在加载青石圈...</p>
+    </div>
+    
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>青石圈</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#diet">饮食</a></li>
+                        <li><a href="#shop">商城</a></li>
+                        <li><a href="#community">社区</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div id="userInfo" class="hidden">
+                        <span id="username"></span>
+                        <button id="logoutBtn" class="btn btn-outline">退出</button>
+                    </div>
+                    <div id="loginButtons">
+                        <button id="loginBtn" class="btn btn-outline">登录</button>
+                        <button id="registerBtn" class="btn btn-primary">注册</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main>
+        <div class="container">
+            <!-- 首页部分 -->
+            <section id="home" class="section">
+                <div class="hero">
+                    <h2>青石圈 - 青年社交平台</h2>
+                    <p>连接青年，分享生活，共创未来</p>
+                    <button id="getStartedBtn" class="btn btn-primary">开始使用</button>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>健康饮食</h3>
+                        <p>分享健康饮食心得，获取专业营养建议</p>
+                        <button class="btn btn-primary feature-btn" data-feature="diet">了解更多</button>
+                    </div>
+                    <div class="feature-card">
+                        <h3>优质商城</h3>
+                        <p>精选健康食材，品质生活从这里开始</p>
+                        <button class="btn btn-primary feature-btn" data-feature="shop">了解更多</button>
+                    </div>
+                    <div class="feature-card">
+                        <h3>活跃社区</h3>
+                        <p>与志同道合的朋友交流，分享生活点滴</p>
+                        <button class="btn btn-primary feature-btn" data-feature="community">了解更多</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 饮食部分 -->
+            <section id="diet" class="section hidden">
+                <h2>健康饮食</h2>
+                <p>探索健康饮食的世界，分享你的美食心得</p>
+                
+                <div class="diet-categories">
+                    <button class="category-btn active" data-category="all">全部</button>
+                    <button class="category-btn" data-category="breakfast">早餐</button>
+                    <button class="category-btn" data-category="lunch">午餐</button>
+                    <button class="category-btn" data-category="dinner">晚餐</button>
+                    <button class="category-btn" data-category="snack">零食</button>
+                </div>
+                
+                <div id="dietList" class="diet-list">
+                    <!-- 饮食内容将通过JavaScript动态加载 -->
+                </div>
+            </section>
+            
+            <!-- 商城部分 -->
+            <section id="shop" class="section hidden">
+                <h2>优质商城</h2>
+                <p>精选健康食材，品质生活从这里开始</p>
+                
+                <div class="shop-categories">
+                    <button class="category-btn active" data-category="all">全部</button>
+                    <button class="category-btn" data-category="vegetables">蔬菜</button>
+                    <button class="category-btn" data-category="fruits">水果</button>
+                    <button class="category-btn" data-category="meat">肉类</button>
+                    <button class="category-btn" data-category="grains">谷物</button>
+                </div>
+                
+                <div id="productsList" class="products-list">
+                    <!-- 产品内容将通过JavaScript动态加载 -->
+                </div>
+                
+                <button id="viewCartBtn" class="btn btn-primary">查看购物车</button>
+            </section>
+            
+            <!-- 社区部分 -->
+            <section id="community" class="section hidden">
+                <h2>活跃社区</h2>
+                <p>与志同道合的朋友交流，分享生活点滴</p>
+                
+                <div class="community-actions">
+                    <button id="newPostBtn" class="btn btn-primary">发布新帖</button>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索帖子...">
+                        <button id="searchBtn" class="btn btn-outline">搜索</button>
+                    </div>
+                </div>
+                
+                <div id="postsList" class="posts-list">
+                    <!-- 帖子内容将通过JavaScript动态加载 -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于青石圈</h3>
+                    <p>青石圈是一个专为青年打造的社交平台，致力于连接青年，分享生活，共创未来。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#diet">饮食</a></li>
+                        <li><a href="#shop">商城</a></li>
+                        <li><a href="#community">社区</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱: contact@qingshiquan.com</p>
+                    <p>电话: 400-123-4567</p>
+                    <div class="social-icons">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 青石圈. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">邮箱</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+            </form>
+            <p>还没有账号？<a href="#" id="showRegisterBtn">立即注册</a></p>
+        </div>
+    </div>
+    
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">邮箱</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">确认密码</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">注册</button>
+            </form>
+            <p>已有账号？<a href="#" id="showLoginBtn">立即登录</a></p>
+        </div>
+    </div>
+    
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>购物车</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- 购物车内容将通过JavaScript动态加载 -->
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    总计: <span id="cartTotal">¥0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn btn-primary">结算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <!-- 延迟加载非关键JavaScript -->
+    <script src="js/performance.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- 初始化脚本 -->
+    <script>
+        // 页面加载完成后隐藏加载指示器
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-indicator').style.display = 'none';
+            }, 500);
+        });
+        
+        // 处理导航
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                // 隐藏所有部分
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // 显示目标部分
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+            });
+        });
+        
+        // 处理功能按钮
+        document.querySelectorAll('.feature-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const feature = this.getAttribute('data-feature');
+                
+                // 隐藏所有部分
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // 显示目标部分
+                const targetSection = document.getElementById(feature);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

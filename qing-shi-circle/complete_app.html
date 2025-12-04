@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻食圈 - 完整功能版</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo h1 {
+            color: #4CAF50;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4CAF50;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-actions button {
+            margin-left: 10px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+        }
+
+        .btn-outline:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 20px 0;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-card h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .feature-card button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .feature-card button:hover {
+            background-color: #45a049;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .form-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background-color: #e8e8e8;
+        }
+
+        .btn-submit {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #45a049;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            background-color: #4CAF50;
+        }
+
+        .notification.error {
+            background-color: #f44336;
+        }
+
+        .notification.warning {
+            background-color: #ff9800;
+        }
+
+        .notification.info {
+            background-color: #2196F3;
+        }
+
+        .diet-plan {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .diet-plan h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .meal {
+            margin-bottom: 20px;
+        }
+
+        .meal h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .food-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .food-item:last-child {
+            border-bottom: none;
+        }
+
+        .food-name {
+            font-weight: 500;
+        }
+
+        .food-calories {
+            color: #666;
+        }
+
+        .community-post {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .post-info h4 {
+            margin: 0;
+            color: #333;
+        }
+
+        .post-info p {
+            margin: 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .post-content {
+            margin-bottom: 15px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .post-actions button {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .post-actions button:hover {
+            color: #4CAF50;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .product-info p {
+            margin: 0 0 10px 0;
+            color: #666;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-actions button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-add-cart {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #45a049;
+        }
+
+        .btn-buy-now {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #e68900;
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #666;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 0;
+            color: #999;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #4CAF50;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #4CAF50;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>轻食圈</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#diet">饮食计划</a></li>
+                        <li><a href="#community">社区</a></li>
+                        <li><a href="#shop">商城</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button id="loginBtn" class="btn-outline">登录</button>
+                    <button id="registerBtn" class="btn-primary">注册</button>
+                    <div id="userInfo" style="display: none;">
+                        <span id="username"></span>
+                        <button id="logoutBtn" class="btn-outline">退出</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section id="home" class="section">
+                <h2>欢迎来到轻食圈</h2>
+                <p>轻食圈是一个专注于健康饮食和生活方式的平台，为您提供个性化的饮食计划、丰富的社区互动和优质的食材购买渠道。</p>
+                
+                <div class="feature-card">
+                    <h3>个性化饮食计划</h3>
+                    <p>根据您的身体状况和健康目标，为您量身定制科学的饮食计划。</p>
+                    <button onclick="showDietPlan()">查看饮食计划</button>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>社区互动</h3>
+                    <p>与志同道合的朋友分享饮食心得，获取专业营养师的建议。</p>
+                    <button onclick="showCommunity()">进入社区</button>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>优质食材商城</h3>
+                    <p>精选优质食材，为您的健康饮食提供保障。</p>
+                    <button onclick="showShop()">进入商城</button>
+                </div>
+            </section>
+            
+            <section id="diet" class="section" style="display: none;">
+                <h2>饮食计划</h2>
+                <p>根据您的身体状况和健康目标，为您量身定制科学的饮食计划。</p>
+                
+                <div id="dietPlanContainer">
+                    <div class="diet-plan">
+                        <h3>今日饮食计划</h3>
+                        <div class="meal">
+                            <h4>早餐</h4>
+                            <div class="food-item">
+                                <span class="food-name">燕麦粥</span>
+                                <span class="food-calories">200 卡路里</span>
+                            </div>
+                            <div class="food-item">
+                                <span class="food-name">煮鸡蛋</span>
+                                <span class="food-calories">70 卡路里</span>
+                            </div>
+                        </div>
+                        
+                        <div class="meal">
+                            <h4>午餐</h4>
+                            <div class="food-item">
+                                <span class="food-name">鸡胸肉沙拉</span>
+                                <span class="food-calories">350 卡路里</span>
+                            </div>
+                            <div class="food-item">
+                                <span class="food-name">全麦面包</span>
+                                <span class="food-calories">120 卡路里</span>
+                            </div>
+                        </div>
+                        
+                        <div class="meal">
+                            <h4>晚餐</h4>
+                            <div class="food-item">
+                                <span class="food-name">蒸鱼</span>
+                                <span class="food-calories">250 卡路里</span>
+                            </div>
+                            <div class="food-item">
+                                <span class="food-name">蔬菜汤</span>
+                                <span class="food-calories">100 卡路里</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="community" class="section" style="display: none;">
+                <h2>社区互动</h2>
+                <p>与志同道合的朋友分享饮食心得，获取专业营养师的建议。</p>
+                
+                <div id="communityContainer">
+                    <div class="community-post">
+                        <div class="post-header">
+                            <div class="post-avatar">用</div>
+                            <div class="post-info">
+                                <h4>测试用户</h4>
+                                <p>2023-10-01 10:30</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>今天分享一个低卡路里的食谱，希望对大家有帮助！</p>
+                        </div>
+                        <div class="post-actions">
+                            <button><span>👍</span> 点赞 (5)</button>
+                            <button><span>💬</span> 评论 (2)</button>
+                            <button><span>🔗</span> 分享</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="shop" class="section" style="display: none;">
+                <h2>食材商城</h2>
+                <p>精选优质食材，为您的健康饮食提供保障。</p>
+                
+                <div id="shopContainer">
+                    <div class="product-card">
+                        <div class="product-image">图</div>
+                        <div class="product-info">
+                            <h3>有机西兰花</h3>
+                            <p>新鲜有机西兰花，富含维生素C和纤维</p>
+                            <div class="product-price">¥12.8/500g</div>
+                            <div class="product-actions">
+                                <button class="btn-add-cart" onclick="addToCart('product1')">加入购物车</button>
+                                <button class="btn-buy-now">立即购买</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">图</div>
+                        <div class="product-info">
+                            <h3>低脂鸡胸肉</h3>
+                            <p>高蛋白低脂肪，健身人士的理想选择</p>
+                            <div class="product-price">¥28.5/500g</div>
+                            <div class="product-actions">
+                                <button class="btn-add-cart" onclick="addToCart('product2')">加入购物车</button>
+                                <button class="btn-buy-now">立即购买</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <ul>
+                        <li><a href="#">公司介绍</a></li>
+                        <li><a href="#">团队成员</a></li>
+                        <li><a href="#">发展历程</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助中心</h3>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <ul>
+                        <li><a href="#">微信公众号</a></li>
+                        <li><a href="#">微博</a></li>
+                        <li><a href="#">小红书</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 轻食圈. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            <h2>登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone">手机号</label>
+                    <input type="tel" id="loginPhone" placeholder="请输入手机号">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('loginModal')">取消</button>
+                    <button type="submit" class="btn-submit">登录</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            <h2>注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">手机号</label>
+                    <input type="tel" id="registerPhone" placeholder="请输入手机号">
+                </div>
+                <div class="form-group">
+                    <label for="registerVerifyCode">验证码</label>
+                    <input type="text" id="registerVerifyCode" placeholder="请输入验证码">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" placeholder="请输入密码">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('registerModal')">取消</button>
+                    <button type="submit" class="btn-submit">注册</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 购物车模态框 -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>购物车</h2>
+                <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <div class="empty-cart">
+                    <p>购物车是空的</p>
+                    <p>快去选购健康食材吧！</p>
+                </div>
+            </div>
+            <div class="cart-total">
+                <span>总计：</span>
+                <span id="cartTotal">¥0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-cancel" onclick="closeModal('cartModal')">继续购物</button>
+                <button class="btn-submit" onclick="checkout()">结算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知 -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // 全局变量
+        let currentUser = null;
+        let cart = [];
+        let dietPlans = [];
+        let communityPosts = [];
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化用户状态
+            initUserState();
+            
+            // 初始化购物车
+            initCart();
+            
+            // 初始化饮食计划
+            initDietPlans();
+            
+            // 初始化社区帖子
+            initCommunityPosts();
+            
+            // 绑定事件
+            bindEvents();
+            
+            // 显示首页
+            showSection('home');
+        });
+
+        // 初始化用户状态
+        function initUserState() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+            }
+        }
+
+        // 更新用户UI
+        function updateUserUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const userInfo = document.getElementById('userInfo');
+            const username = document.getElementById('username');
+            
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userInfo.style.display = 'flex';
+                username.textContent = currentUser.username || currentUser.phone;
+            } else {
+                loginBtn.style.display = 'block';
+                registerBtn.style.display = 'block';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        // 初始化购物车
+        function initCart() {
+            const savedCart = localStorage.getItem('shoppingCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        // 初始化饮食计划
+        function initDietPlans() {
+            const savedPlans = localStorage.getItem('dietPlans');
+            if (savedPlans) {
+                dietPlans = JSON.parse(savedPlans);
+            } else {
+                // 创建默认饮食计划
+                const defaultPlan = {
+                    id: 'default-plan',
+                    goal: '保持健康',
+                    bmi: 22.5,
+                    dailyCalories: 1800,
+                    meals: [
+                        {
+                            type: '早餐',
+                            foods: [
+                                { name: '燕麦粥', calories: 200, protein: 8, carbs: 35, fat: 4 },
+                                { name: '煮鸡蛋', calories: 70, protein: 6, carbs: 0, fat: 5 }
+                            ]
+                        },
+                        {
+                            type: '午餐',
+                            foods: [
+                                { name: '鸡胸肉沙拉', calories: 350, protein: 30, carbs: 10, fat: 15 },
+                                { name: '全麦面包', calories: 120, protein: 4, carbs: 24, fat: 2 }
+                            ]
+                        },
+                        {
+                            type: '晚餐',
+                            foods: [
+                                { name: '蒸鱼', calories: 250, protein: 25, carbs: 0, fat: 15 },
+                                { name: '蔬菜汤', calories: 100, protein: 3, carbs: 15, fat: 2 }
+                            ]
+                        }
+                    ],
+                    createdAt: new Date().toISOString()
+                };
+                
+                dietPlans = [defaultPlan];
+                localStorage.setItem('dietPlans', JSON.stringify(dietPlans));
+            }
+        }
+
+        // 初始化社区帖子
+        function initCommunityPosts() {
+            const savedPosts = localStorage.getItem('communityPosts');
+            if (savedPosts) {
+                communityPosts = JSON.parse(savedPosts);
+            } else {
+                // 创建默认帖子
+                const defaultPost = {
+                    id: 'default-post',
+                    userId: 'user1',
+                    username: '测试用户',
+                    content: '今天分享一个低卡路里的食谱，希望对大家有帮助！',
+                    likes: 5,
+                    comments: [
+                        { userId: 'user2', username: '用户2', content: '看起来很健康！', createdAt: new Date().toISOString() }
+                    ],
+                    createdAt: new Date().toISOString()
+                };
+                
+                communityPosts = [defaultPost];
+                localStorage.setItem('communityPosts', JSON.stringify(communityPosts));
+            }
+        }
+
+        // 绑定事件
+        function bindEvents() {
+            // 导航链接
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showSection(targetId);
+                });
+            });
+            
+            // 登录按钮
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                showModal('loginModal');
+            });
+            
+            // 注册按钮
+            document.getElementById('registerBtn').addEventListener('click', function() {
+                showModal('registerModal');
+            });
+            
+            // 退出登录按钮
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                logout();
+            });
+            
+            // 登录表单
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+            
+            // 注册表单
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                register();
+            });
+        }
+
+        // 显示页面部分
+        function showSection(sectionId) {
+            // 隐藏所有部分
+            const sections = document.querySelectorAll('main section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // 显示指定部分
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+        }
+
+        // 显示模态框
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // 显示通知
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification ' + type;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // 登录
+        function login() {
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!phone || !password) {
+                showNotification('请填写完整信息', 'warning');
+                return;
+            }
+            
+            // 模拟登录验证
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.phone === phone && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserUI();
+                closeModal('loginModal');
+                showNotification('登录成功', 'success');
+            } else {
+                showNotification('手机号或密码错误', 'error');
+            }
+        }
+
+        // 注册
+        function register() {
+            const username = document.getElementById('registerUsername').value;
+            const phone = document.getElementById('registerPhone').value;
+            const verifyCode = document.getElementById('registerVerifyCode').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (!username || !phone || !verifyCode || !password) {
+                showNotification('请填写完整信息', 'warning');
+                return;
+            }
+            
+            // 模拟验证码验证
+            if (verifyCode !== '123456') {
+                showNotification('验证码错误', 'error');
+                return;
+            }
+            
+            // 模拟注册
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // 检查手机号是否已注册
+            if (users.find(u => u.phone === phone)) {
+                showNotification('该手机号已注册', 'error');
+                return;
+            }
+            
+            const newUser = {
+                id: 'user-' + Date.now(),
+                username,
+                phone,
+                password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateUserUI();
+            closeModal('registerModal');
+            showNotification('注册成功', 'success');
+        }
+
+        // 退出登录
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUserUI();
+            showNotification('已退出登录', 'info');
+        }
+
+        // 显示饮食计划
+        function showDietPlan() {
+            showSection('diet');
+            
+            // 如果有饮食计划，显示第一个
+            if (dietPlans.length > 0) {
+                renderDietPlan(dietPlans[0]);
+            }
+        }
+
+        // 渲染饮食计划
+        function renderDietPlan(plan) {
+            const container = document.getElementById('dietPlanContainer');
+            
+            let html = `
+                <div class="diet-plan">
+                    <h3>目标：${plan.goal}</h3>
+                    <p>BMI：${plan.bmi} | 每日卡路里：${plan.dailyCalories} kcal</p>
+            `;
+            
+            plan.meals.forEach(meal => {
+                html += `
+                    <div class="meal">
+                        <h4>${meal.type}</h4>
+                `;
+                
+                meal.foods.forEach(food => {
+                    html += `
+                        <div class="food-item">
+                            <span class="food-name">${food.name}</span>
+                            <span class="food-calories">${food.calories} 卡路里</span>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            });
+            
+            html += `</div>`;
+            
+            container.innerHTML = html;
+        }
+
+        // 显示社区
+        function showCommunity() {
+            showSection('community');
+            renderCommunityPosts();
+        }
+
+        // 渲染社区帖子
+        function renderCommunityPosts() {
+            const container = document.getElementById('communityContainer');
+            
+            let html = '';
+            
+            communityPosts.forEach(post => {
+                html += `
+                    <div class="community-post">
+                        <div class="post-header">
+                            <div class="post-avatar">${post.username.charAt(0)}</div>
+                            <div class="post-info">
+                                <h4>${post.username}</h4>
+                                <p>${formatDate(post.createdAt)}</p>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>${post.content}</p>
+                        </div>
+                        <div class="post-actions">
+                            <button onclick="likePost('${post.id}')"><span>👍</span> 点赞 (${post.likes})</button>
+                            <button onclick="showComments('${post.id}')"><span>💬</span> 评论 (${post.comments.length})</button>
+                            <button onclick="sharePost('${post.id}')"><span>🔗</span> 分享</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // 显示商城
+        function showShop() {
+            showSection('shop');
+            renderProducts();
+        }
+
+        // 渲染商品
+        function renderProducts() {
+            const container = document.getElementById('shopContainer');
+            
+            const products = [
+                {
+                    id: 'product1',
+                    name: '有机西兰花',
+                    description: '新鲜有机西兰花，富含维生素C和纤维',
+                    price: 12.8,
+                    unit: '500g'
+                },
+                {
+                    id: 'product2',
+                    name: '低脂鸡胸肉',
+                    description: '高蛋白低脂肪，健身人士的理想选择',
+                    price: 28.5,
+                    unit: '500g'
+                },
+                {
+                    id: 'product3',
+                    name: '藜麦',
+                    description: '超级食物，富含蛋白质和纤维',
+                    price: 35.0,
+                    unit: '500g'
+                },
+                {
+                    id: 'product4',
+                    name: '牛油果',
+                    description: '富含健康脂肪，适合沙拉和吐司',
+                    price: 8.5,
+                    unit: '个'
+                }
+            ];
+            
+            let html = '';
+            
+            products.forEach(product => {
+                html += `
+                    <div class="product-card">
+                        <div class="product-image">图</div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p>${product.description}</p>
+                            <div class="product-price">¥${product.price}/${product.unit}</div>
+                            <div class="product-actions">
+                                <button class="btn-add-cart" onclick="addToCart('${product.id}')">加入购物车</button>
+                                <button class="btn-buy-now">立即购买</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // 添加到购物车
+        function addToCart(productId) {
+            if (!currentUser) {
+                showNotification('请先登录', 'warning');
+                showModal('loginModal');
+                return;
+            }
+            
+            // 查找商品
+            const products = [
+                { id: 'product1', name: '有机西兰花', price: 12.8 },
+                { id: 'product2', name: '低脂鸡胸肉', price: 28.5 },
+                { id: 'product3', name: '藜麦', price: 35.0 },
+                { id: 'product4', name: '牛油果', price: 8.5 }
+            ];
+            
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) {
+                showNotification('商品不存在', 'error');
+                return;
+            }
+            
+            // 检查购物车中是否已有该商品
+            const existingItem = cart.find(item => item.productId === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    productId: productId,
+                    quantity: 1
+                });
+            }
+            
+            // 保存购物车
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            
+            showNotification(`${product.name} 已添加到购物车`, 'success');
+        }
+
+        // 显示购物车
+        function showCart() {
+            showModal('cartModal');
+            renderCart();
+        }
+
+        // 渲染购物车
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <p>购物车是空的</p>
+                        <p>快去选购健康食材吧！</p>
+                    </div>
+                `;
+                cartTotal.textContent = '¥0.00';
+                return;
+            }
+            
+            const products = [
+                { id: 'product1', name: '有机西兰花', price: 12.8 },
+                { id: 'product2', name: '低脂鸡胸肉', price: 28.5 },
+                { id: 'product3', name: '藜麦', price: 35.0 },
+                { id: 'product4', name: '牛油果', price: 8.5 }
+            ];
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.productId);
+                
+                if (product) {
+                    const subtotal = product.price * item.quantity;
+                    total += subtotal;
+                    
+                    html += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${product.name}</div>
+                                <div class="cart-item-price">¥${product.price}</div>
+                            </div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="decreaseQuantity('${item.productId}')">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="increaseQuantity('${item.productId}')">+</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            cartItems.innerHTML = html;
+            cartTotal.textContent = `¥${total.toFixed(2)}`;
+        }
+
+        // 增加商品数量
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.productId === productId);
+            if (item) {
+                item.quantity++;
+                localStorage.setItem('shoppingCart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        // 减少商品数量
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.productId === productId);
+            if (item) {
+                item.quantity--;
+                
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.productId !== productId);
+                }
+                
+                localStorage.setItem('shoppingCart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        // 结算
+        function checkout() {
+            if (!currentUser) {
+                showNotification('请先登录', 'warning');
+                closeModal('cartModal');
+                showModal('loginModal');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showNotification('购物车是空的', 'warning');
+                return;
+            }
+            
+            // 模拟结算
+            showNotification('订单提交成功！我们会尽快为您配送', 'success');
+            
+            // 清空购物车
+            cart = [];
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            closeModal('cartModal');
+        }
+
+        // 点赞帖子
+        function likePost(postId) {
+            if (!currentUser) {
+                showNotification('请先登录', 'warning');
+                showModal('loginModal');
+                return;
+            }
+            
+            const post = communityPosts.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                localStorage.setItem('communityPosts', JSON.stringify(communityPosts));
+                renderCommunityPosts();
+                showNotification('点赞成功', 'success');
+            }
+        }
+
+        // 显示评论
+        function showComments(postId) {
+            showNotification('评论功能开发中', 'info');
+        }
+
+        // 分享帖子
+        function sharePost(postId) {
+            if (navigator.share) {
+                navigator.share({
+                    title: '轻食圈',
+                    text: '来看看这个有趣的帖子',
+                    url: window.location.href
+                }).then(() => {
+                    showNotification('分享成功', 'success');
+                }).catch(() => {
+                    showNotification('分享取消', 'info');
+                });
+            } else {
+                // 复制链接到剪贴板
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showNotification('链接已复制到剪贴板', 'success');
+            }
+        }
+
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = now - date;
+            
+            // 如果是今天
+            if (diff < 24 * 60 * 60 * 1000) {
+                const hours = Math.floor(diff / (60 * 60 * 1000));
+                if (hours < 1) {
+                    const minutes = Math.floor(diff / (60 * 1000));
+                    return minutes <= 0 ? '刚刚' : `${minutes}分钟前`;
+                }
+                return `${hours}小时前`;
+            }
+            
+            // 如果是昨天
+            if (diff < 48 * 60 * 60 * 1000) {
+                return '昨天';
+            }
+            
+            // 其他情况
+            return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+        }
+    </script>
+</body>
+</html>

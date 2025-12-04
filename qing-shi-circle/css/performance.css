@@ -1,0 +1,179 @@
+/* 性能优化CSS - 添加到style.css */
+
+/* 1. 减少重排和重绘 */
+* {
+    will-change: auto; /* 只在需要时使用will-change */
+}
+
+/* 2. 优化滚动性能 */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    /* 启用硬件加速 */
+    transform: translateZ(0);
+    /* 优化字体渲染 */
+    text-rendering: optimizeLegibility;
+    /* 优化触摸滚动 */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 3. 图片懒加载占位符 */
+img {
+    background-color: #f5f5f5;
+    /* 防止布局偏移 */
+    aspect-ratio: attr(width) / attr(height);
+}
+
+/* 4. 优化动画性能 */
+.ant-card,
+.feature-card,
+button {
+    /* 使用transform代替top/left等属性进行动画 */
+    transform: translateZ(0);
+    /* 启用硬件加速 */
+    backface-visibility: hidden;
+    /* 优化动画 */
+    animation-duration: 0.3s;
+    animation-timing-function: ease;
+}
+
+/* 5. 优化交互反馈 */
+button,
+.btn,
+.nav-link {
+    /* 添加触摸反馈 */
+    -webkit-tap-highlight-color: rgba(76, 175, 80, 0.1);
+    /* 优化点击区域 */
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* 6. 优化表单体验 */
+input,
+textarea,
+select {
+    /* 优化移动端输入体验 */
+    font-size: 16px; /* 防止iOS缩放 */
+    /* 添加微交互 */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 7. 优化加载状态 */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* 8. 优化模态框性能 */
+.modal {
+    /* 优化模态框渲染 */
+    contain: layout style paint;
+    /* 优化滚动 */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-content {
+    /* 防止模态框内容溢出 */
+    max-height: 90vh;
+    overflow-y: auto;
+    /* 优化滚动体验 */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 9. 优化列表性能 */
+.product-list,
+.post-list {
+    /* 优化长列表渲染 */
+    contain: layout style paint;
+    /* 优化滚动 */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 10. 优化响应式图片 */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 11. 优化字体加载 */
+@font-face {
+    font-display: swap; /* 优化字体加载 */
+}
+
+/* 12. 优化焦点样式 */
+:focus-visible {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+/* 13. 优化深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1a1a1a;
+        --text-color: #f0f0f0;
+        --card-bg: #2a2a2a;
+    }
+    
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+    }
+    
+    .ant-card,
+    .feature-card {
+        background-color: var(--card-bg);
+    }
+}
+
+/* 14. 优化减少动画 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 15. 优化打印样式 */
+@media print {
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    a {
+        text-decoration: none;
+        color: #000;
+    }
+    
+    .page-break {
+        page-break-before: always;
+    }
+}

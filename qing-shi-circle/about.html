@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 轻食圈</title>
+    <link rel="stylesheet" href="css/modern_style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 额外的内联样式用于覆盖Ant Design默认样式 */
+        .ant-btn-primary {
+            background: var(--primary-gradient) !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3) !important;
+        }
+        
+        .ant-btn-primary:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(46, 204, 113, 0.4) !important;
+        }
+        
+        .about-hero {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+        }
+        
+        .about-hero h1 {
+            font-size: 36px;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .about-hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .about-section {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+        
+        .about-text {
+            padding: var(--spacing-lg);
+        }
+        
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+        }
+        
+        .about-text p {
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+        
+        .about-image {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+        }
+        
+        .value-card {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .value-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .value-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-color);
+        }
+        
+        .value-description {
+            color: var(--text-secondary);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .member-photo {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-info {
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+        
+        .member-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .member-position {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .member-bio {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: var(--spacing-lg) 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--primary-color);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-left {
+            left: 0;
+        }
+        
+        .timeline-right {
+            left: 50%;
+        }
+        
+        .timeline-right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: var(--spacing-lg);
+            background-color: white;
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .timeline-year {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .timeline-description {
+            color: var(--text-secondary);
+        }
+        
+        .contact-section {
+            background: var(--bg-light);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+        
+        .contact-info h4 {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .contact-info p {
+            color: var(--text-secondary);
+        }
+        
+        .cta-section {
+            background: var(--primary-gradient);
+            color: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 28px;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .cta-description {
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .btn-white:hover {
+            background: var(--bg-light);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::before {
+                left: 60px;
+            }
+            
+            .timeline-left::after, .timeline-right::after {
+                left: 21px;
+            }
+            
+            .timeline-right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>轻食圈</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="modern_app.html#home">首页</a></li>
+                        <li><a href="modern_app.html#recipes">食谱</a></li>
+                        <li><a href="modern_app.html#community">社区</a></li>
+                        <li><a href="shop.html">商城</a></li>
+                        <li><a href="about.html" class="active">关于</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button id="loginBtn" class="btn btn-outline">登录</button>
+                    <button id="registerBtn" class="btn">注册</button>
+                    <div id="userInfo" style="display: none;">
+                        <div class="user-menu">
+                            <div class="user-menu-header">
+                                <div class="user-menu-avatar">U</div>
+                                <span id="username">用户名</span>
+                                <span class="user-menu-arrow">▼</span>
+                            </div>
+                            <div class="user-menu-dropdown">
+                                <a href="#profile">个人资料</a>
+                                <a href="#settings">设置</a>
+                                <a href="#orders">我的订单</a>
+                                <a href="#logout">退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="about-hero">
+            <h1>关于轻食圈</h1>
+            <p>我们致力于推广健康轻食生活方式，让更多人享受健康美食带来的快乐</p>
+        </div>
+        
+        <section class="about-section">
+            <h2 class="section-title">我们的故事</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>从一个小想法开始</h3>
+                    <p>轻食圈创立于2020年，源于创始人对健康饮食的热爱和对现代快节奏生活方式的思考。我们注意到，越来越多的人希望保持健康饮食，但往往因为时间紧张、缺乏相关知识或找不到合适的食材而难以坚持。</p>
+                    <p>我们的使命是为每个人提供简单、美味、健康的轻食解决方案，让健康饮食不再是负担，而是一种享受。通过我们的平台，用户可以轻松获取营养均衡的食谱、购买优质食材、与志同道合的人分享经验。</p>
+                    <p>今天，轻食圈已经成长为一个集食谱分享、食材购买、社区交流于一体的综合性轻食生活平台，帮助成千上万的人改善了饮食习惯，提升了生活质量。</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/about-story/600/400.jpg" alt="轻食圈故事">
+                </div>
+            </div>
+        </section>
+        
+        <section class="about-section">
+            <h2 class="section-title">我们的价值观</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🥗</div>
+                    <h3 class="value-title">健康优先</h3>
+                    <p class="value-description">我们始终将健康放在首位，提供营养均衡、科学配比的轻食方案，帮助用户建立健康的饮食习惯。</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3 class="value-title">可持续发展</h3>
+                    <p class="value-description">我们倡导可持续的生活方式，选择环保包装，支持有机农业，减少食物浪费，为地球的未来贡献力量。</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">👥</div>
+                    <h3 class="value-title">社区共享</h3>
+                    <p class="value-description">我们相信分享的力量，通过社区平台让用户交流经验、互相鼓励，共同成长，打造有温度的轻食社区。</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔬</div>
+                    <h3 class="value-title">科学严谨</h3>
+                    <p class="value-description">我们基于营养科学和医学研究，提供专业、可靠的轻食建议，确保每一份食谱都科学、健康、美味。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="about-section">
+            <h2 class="section-title">发展历程</h2>
+            <div class="timeline">
+                <div class="timeline-item timeline-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020年</div>
+                        <h3 class="timeline-title">轻食圈成立</h3>
+                        <p class="timeline-description">轻食圈正式成立，推出首个食谱分享平台，帮助用户轻松获取健康轻食食谱。</p>
+                    </div>
+                </div>
+                <div class="timeline-item timeline-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021年</div>
+                        <h3 class="timeline-title">社区功能上线</h3>
+                        <p class="timeline-description">推出社区功能，用户可以分享自己的轻食作品，交流经验，建立有温度的轻食社区。</p>
+                    </div>
+                </div>
+                <div class="timeline-item timeline-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022年</div>
+                        <h3 class="timeline-title">轻食商城上线</h3>
+                        <p class="timeline-description">推出轻食商城，精选优质食材和健康食品，为用户提供一站式轻食购买体验。</p>
+                    </div>
+                </div>
+                <div class="timeline-item timeline-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023年</div>
+                        <h3 class="timeline-title">个性化推荐系统</h3>
+                        <p class="timeline-description">推出AI驱动的个性化推荐系统，根据用户偏好和健康目标，提供定制化的轻食方案。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="about-section">
+            <h2 class="section-title">我们的团队</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="https://picsum.photos/seed/team1/300/300.jpg" alt="张明">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">张明</h3>
+                        <p class="member-position">创始人 & CEO</p>
+                        <p class="member-bio">营养学专家，拥有10年健康饮食咨询经验，致力于推广健康轻食生活方式。</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="https://picsum.photos/seed/team2/300/300.jpg" alt="李晓">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">李晓</h3>
+                        <p class="member-position">产品总监</p>
+                        <p class="member-bio">用户体验设计专家，专注于打造简单易用的产品，让健康饮食变得轻松愉快。</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="https://picsum.photos/seed/team3/300/300.jpg" alt="王强">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">王强</h3>
+                        <p class="member-position">技术总监</p>
+                        <p class="member-bio">全栈开发工程师，负责平台技术架构和AI推荐系统的开发与优化。</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="https://picsum.photos/seed/team4/300/300.jpg" alt="赵婷">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">赵婷</h3>
+                        <p class="member-position">内容总监</p>
+                        <p class="member-bio">美食博主和营养师，负责食谱开发和内容创作，确保所有内容科学、健康、美味。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="contact-section">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-info">
+                        <h4>电子邮件</h4>
+                        <p>contact@qingshiquan.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-info">
+                        <h4>客服热线</h4>
+                        <p>400-123-4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-info">
+                        <h4>公司地址</h4>
+                        <p>北京市朝阳区健康路88号</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-info">
+                        <h4>工作时间</h4>
+                        <p>周一至周五 9:00-18:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2 class="cta-title">加入轻食圈，开启健康生活</h2>
+            <p class="cta-description">无论您是轻食新手还是健康达人，轻食圈都能为您提供最适合的轻食解决方案。立即加入我们，与成千上万的轻食爱好者一起，享受健康美食带来的快乐！</p>
+            <div class="cta-buttons">
+                <a href="modern_app.html#register" class="btn btn-white">立即注册</a>
+                <a href="shop.html" class="btn btn-outline">浏览商城</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>轻食圈</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">致力于推广健康轻食生活方式，让更多人享受健康美食带来的快乐。</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📱</a>
+                        <a href="#" class="social-icon">💬</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="modern_app.html#home">首页</a></li>
+                        <li><a href="modern_app.html#recipes">食谱</a></li>
+                        <li><a href="modern_app.html#community">社区</a></li>
+                        <li><a href="shop.html">商城</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助中心</h3>
+                    <ul>
+                        <li><a href="#faq">常见问题</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#privacy">隐私政策</a></li>
+                        <li><a href="#terms">使用条款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>订阅我们</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">订阅获取最新轻食资讯和独家优惠</p>
+                    <form style="display: flex;">
+                        <input type="email" placeholder="您的邮箱" class="form-control" style="border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1;">
+                        <button type="submit" class="btn" style="border-top-left-radius: 0; border-bottom-left-radius: 0; background: var(--primary-gradient);">订阅</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 轻食圈. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 用户菜单功能
+            const userMenu = document.querySelector('.user-menu');
+            const userMenuDropdown = document.querySelector('.user-menu-dropdown');
+            
+            if (userMenu) {
+                userMenu.addEventListener('click', function() {
+                    userMenuDropdown.style.display = userMenuDropdown.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

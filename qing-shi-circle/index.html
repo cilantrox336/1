@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻食圈 - 健康饮食管理平台</title>
+    <!-- 引入UI组件库和样式文件 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@5.12.8/dist/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header id="navbar" class="ant-layout-header">
+        <div class="container">
+            <div class="logo">
+                <h1>轻食圈</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#plans">饮食计划</a></li>
+                    <li><a href="#community">社区</a></li>
+                    <li><a href="#shop">商城</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button id="cartBtn" class="ant-btn ant-btn-default cart-btn">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+                <button id="loginBtn" class="ant-btn ant-btn-default">登录</button>
+                <button id="registerBtn" class="ant-btn ant-btn-primary">注册</button>
+                <div id="userInfo" style="display: none;" class="ant-dropdown">
+                    <span id="username" class="ant-dropdown-link">用户名</span>
+                    <button id="logoutBtn" class="ant-btn ant-btn-text">退出</button>
+                </div>
+                <!-- 用户下拉菜单 -->
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-menu-header">
+                        <span id="userMenuName">用户名</span>
+                        <span class="user-menu-arrow">▼</span>
+                    </div>
+                    <div id="userMenuDropdown" class="user-menu-dropdown">
+                        <a id="profileLink" href="#">个人资料</a>
+                        <a id="logoutLink" href="#">退出登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 首页部分 -->
+        <section id="home" class="section">
+            <div class="hero">
+                <h2>科学饮食，健康生活</h2>
+                <p>AI定制个性化饮食计划，让健康饮食变得简单</p>
+                <button class="btn-primary">开始我的健康之旅</button>
+            </div>
+            <div class="features">
+                <div class="ant-card feature-card">
+                    <div class="ant-card-body">
+                        <h3>AI定制计划</h3>
+                        <p>根据您的身体数据和目标，智能生成专属饮食方案</p>
+                    </div>
+                </div>
+                <div class="ant-card feature-card">
+                    <div class="ant-card-body">
+                        <h3>社区互动</h3>
+                        <p>与志同道合的朋友分享经验，获取专业营养师指导</p>
+                    </div>
+                </div>
+                <div class="ant-card feature-card">
+                    <div class="ant-card-body">
+                        <h3>食材商城</h3>
+                        <p>一键购买食谱所需食材，轻松实现健康饮食</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 饮食计划部分 -->
+        <section id="plans" class="section">
+            <div class="container">
+                <h2 class="section-title">个性化饮食计划</h2>
+                <p class="section-subtitle">根据您的健康目标，AI为您定制专属饮食方案</p>
+                
+                <div id="dietPlanContainer" class="diet-plan-container">
+                    <div class="empty-state">
+                        <h3>您还没有饮食计划</h3>
+                        <p>登录后点击"生成饮食计划"按钮，获取个性化的饮食建议</p>
+                        <button id="generatePlanBtn" class="ant-btn ant-btn-primary ant-btn-lg">生成饮食计划</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社区部分 -->
+        <section id="community" class="section">
+            <h2>轻食社区</h2>
+            <div class="community-header">
+                <button id="createPostBtn" class="ant-btn ant-btn-primary">发布动态</button>
+            </div>
+            <div id="postsList">
+                <!-- 动态列表将通过JavaScript生成 -->
+            </div>
+        </section>
+
+        <!-- 商城部分 -->
+        <section id="shop" class="section">
+            <h2>食材商城</h2>
+            <div id="productsList">
+                <!-- 商品列表将通过JavaScript生成 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>登录</h2>
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="tel" id="loginPhone" placeholder="请输入手机号" class="ant-input">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="loginPassword" placeholder="请输入密码" class="ant-input">
+            </div>
+            <button id="submitLoginBtn" class="ant-btn ant-btn-primary" style="width: 100%;">登录</button>
+            <div class="form-tips">
+                <p>测试账号：13800138000，密码：password123</p>
+                <p>测试账号：13900139000，密码：password456</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>注册</h2>
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="tel" id="registerPhone" placeholder="请输入手机号" class="ant-input">
+            </div>
+            <div class="form-group">
+                <label>验证码</label>
+                <input type="text" id="verificationCode" placeholder="请输入验证码" class="ant-input" style="width: 60%; display: inline-block;">
+                <button id="sendCodeBtn" class="ant-btn ant-btn-default" style="width: 35%; margin-left: 5%;">发送验证码</button>
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="registerPassword" placeholder="请设置密码" class="ant-input">
+            </div>
+            <button id="submitRegisterBtn" class="ant-btn ant-btn-primary" style="width: 100%;">注册</button>
+            <div class="form-tips">
+                <p>验证码：123456（模拟）</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人资料模态框 -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>个人资料</h2>
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="tel" id="profilePhone" disabled class="ant-input">
+            </div>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="profileUsername" placeholder="请输入用户名" class="ant-input">
+            </div>
+            <div class="form-group">
+                <label>身高 (cm)</label>
+                <input type="number" id="profileHeight" placeholder="请输入身高" class="ant-input">
+            </div>
+            <div class="form-group">
+                <label>体重 (kg)</label>
+                <input type="number" id="profileWeight" placeholder="请输入体重" class="ant-input">
+            </div>
+            <div class="form-group">
+                <label>健康目标</label>
+                <select id="profileGoal" class="ant-input">
+                    <option value="lose_weight">减脂</option>
+                    <option value="gain_muscle">增肌</option>
+                    <option value="maintain">保持身材</option>
+                    <option value="health">健康养生</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="ant-btn ant-btn-default">取消</button>
+                <button type="button" id="saveProfileBtn" class="ant-btn ant-btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发布动态模态框 -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>发布动态</h2>
+            <div class="form-group">
+                <textarea id="postContent" placeholder="分享您的健康饮食心得..." class="ant-input"></textarea>
+            </div>
+            <div class="form-group">
+                <button id="uploadImageBtn" class="ant-btn ant-btn-default">上传图片</button>
+                <input type="file" id="postImage" style="display: none;" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>话题标签</label>
+                <input type="text" id="postTags" placeholder="如: #健身餐 #减脂" class="ant-input">
+            </div>
+            <button id="submitPostBtn" class="ant-btn ant-btn-primary" style="width: 100%;">发布</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>轻食圈致力于提供科学、健康的饮食解决方案</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>邮箱: contact@qingshi.com</p>
+                    <p>电话: 400-123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-icons">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 轻食圈. 保留所有权利</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 购物车模态框 -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close">&times;</span>
+            <h2>购物车</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- 购物车商品将通过JavaScript生成 -->
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>总计：￥<span id="cartTotal">0</span></span>
+                </div>
+                <button id="checkoutBtn" class="ant-btn ant-btn-primary" style="width: 100%;">结算</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/antd@5.12.8/dist/antd.min.js"></script>
+    <script src="js/mock.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/diet.js"></script>
+    <script src="js/community.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

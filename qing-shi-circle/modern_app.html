@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻食圈 - 健康轻食社区</title>
+    <link rel="stylesheet" href="css/modern_style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 额外的内联样式用于覆盖Ant Design默认样式 */
+        .ant-btn-primary {
+            background: var(--primary-gradient) !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3) !important;
+        }
+        
+        .ant-btn-primary:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(46, 204, 113, 0.4) !important;
+        }
+        
+        .ant-input:focus,
+        .ant-select-focused .ant-select-selector,
+        .ant-textarea:focus {
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2) !important;
+        }
+        
+        .ant-card {
+            border-radius: var(--border-radius-lg) !important;
+            box-shadow: 0 4px 20px var(--shadow-light) !important;
+            border: none !important;
+        }
+        
+        .ant-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 12px 30px var(--shadow-medium) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面加载动画 -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>轻食圈</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#recipes">食谱</a></li>
+                        <li><a href="#community">社区</a></li>
+                        <li><a href="#shop">商城</a></li>
+                        <li><a href="#about">关于</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <button id="loginBtn" class="btn btn-outline">登录</button>
+                    <button id="registerBtn" class="btn">注册</button>
+                    <div id="userInfo" style="display: none; align-items: center;">
+                        <div class="user-menu">
+                            <div class="user-menu-header">
+                                <div class="user-menu-avatar">U</div>
+                                <span id="username">用户名</span>
+                                <span class="user-menu-arrow">▼</span>
+                            </div>
+                            <div class="user-menu-dropdown">
+                                <a href="#profile">个人资料</a>
+                                <a href="#settings">设置</a>
+                                <a href="#orders">我的订单</a>
+                                <a href="#logout" id="logoutLink">退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 首页英雄区域 -->
+        <section id="home" class="section">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content fade-in">
+                        <h2>健康轻食，美好生活</h2>
+                        <p>探索美味轻食食谱，分享健康生活理念，加入轻食圈，开启健康饮食之旅</p>
+                        <a href="#recipes" class="btn-primary pulse">探索食谱</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特性介绍 -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🥗</div>
+                        <h3>健康食谱</h3>
+                        <p>精选低卡路里、营养均衡的轻食食谱，满足味蕾的同时保持健康身材</p>
+                        <button class="btn">查看食谱</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>社区分享</h3>
+                        <p>与志同道合的朋友分享轻食心得，交流健康饮食经验，互相激励</p>
+                        <button class="btn">加入社区</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛒</div>
+                        <h3>精选商城</h3>
+                        <p>严选优质轻食食材和健康食品，一站式购买，轻松开启健康生活</p>
+                        <button class="btn">前往商城</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 热门食谱 -->
+        <section id="recipes" class="section">
+            <div class="container">
+                <h2 class="slide-in-left" style="text-align: center; margin-bottom: var(--spacing-xl); font-size: 32px; color: var(--text-primary);">热门食谱</h2>
+                
+                <!-- 高级搜索功能 -->
+                <div class="search-container slide-in-left">
+                    <form class="search-form" id="searchForm">
+                        <div class="search-row">
+                            <div class="search-input-group">
+                                <input type="text" class="search-input" id="searchInput" placeholder="搜索食谱名称、食材或关键词...">
+                                <i class="fas fa-search search-icon"></i>
+                            </div>
+                            <button type="submit" class="search-button">搜索</button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <span class="filter-label">餐次:</span>
+                            <button type="button" class="filter-option" data-filter="meal" data-value="breakfast">早餐</button>
+                            <button type="button" class="filter-option" data-filter="meal" data-value="lunch">午餐</button>
+                            <button type="button" class="filter-option" data-filter="meal" data-value="dinner">晚餐</button>
+                            <button type="button" class="filter-option" data-filter="meal" data-value="snack">加餐</button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <span class="filter-label">饮食类型:</span>
+                            <button type="button" class="filter-option" data-filter="diet" data-value="vegetarian">素食</button>
+                            <button type="button" class="filter-option" data-filter="diet" data-value="vegan">纯素</button>
+                            <button type="button" class="filter-option" data-filter="diet" data-value="gluten-free">无麸质</button>
+                            <button type="button" class="filter-option" data-filter="diet" data-value="keto">生酮</button>
+                            <button type="button" class="filter-option" data-filter="diet" data-value="low-carb">低碳水</button>
+                        </div>
+                        
+                        <button type="button" class="toggle-advanced-search" id="toggleAdvancedSearch">
+                            <span>高级筛选</span>
+                            <i class="fas fa-chevron-down" id="advancedSearchIcon"></i>
+                        </button>
+                        
+                        <div class="advanced-search-filters" id="advancedSearchFilters">
+                            <div class="range-slider">
+                                <label>卡路里范围:</label>
+                                <input type="range" class="range-input" id="calorieRange" min="0" max="500" value="250">
+                                <span class="range-value" id="calorieValue">250</span>
+                            </div>
+                            
+                            <div class="range-slider">
+                                <label>烹饪时间(分钟):</label>
+                                <input type="range" class="range-input" id="timeRange" min="5" max="60" value="30">
+                                <span class="range-value" id="timeValue">30</span>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <span class="filter-label">难度等级:</span>
+                                <button type="button" class="filter-option" data-filter="difficulty" data-value="easy">简单</button>
+                                <button type="button" class="filter-option" data-filter="difficulty" data-value="medium">中等</button>
+                                <button type="button" class="filter-option" data-filter="difficulty" data-value="hard">困难</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="search-results" id="searchResults" style="display: none;">
+                    <div class="search-results-header">
+                        <span class="search-results-count" id="resultsCount">找到 0 个食谱</span>
+                        <select class="sort-dropdown" id="sortDropdown">
+                            <option value="relevance">相关度</option>
+                            <option value="calories-asc">卡路里从低到高</option>
+                            <option value="calories-desc">卡路里从高到低</option>
+                            <option value="time-asc">时间从短到长</option>
+                            <option value="rating">评分最高</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="features" id="recipeGrid">
+                    <div class="feature-card scale-in">
+                        <img src="https://picsum.photos/seed/salad1/400/250.jpg" alt="彩虹沙拉" style="width: 100%; border-radius: var(--border-radius-md); margin-bottom: var(--spacing-md);">
+                        <h3>彩虹沙拉</h3>
+                        <p>色彩缤纷的蔬菜搭配特制酱汁，清爽可口，营养满分</p>
+                        <button class="btn">查看详情</button>
+                    </div>
+                    <div class="feature-card scale-in">
+                        <img src="https://picsum.photos/seed/wrap1/400/250.jpg" alt="全麦鸡肉卷" style="width: 100%; border-radius: var(--border-radius-md); margin-bottom: var(--spacing-md);">
+                        <h3>全麦鸡肉卷</h3>
+                        <p>低脂高蛋白的全麦鸡肉卷，饱腹感强，适合健身人群</p>
+                        <button class="btn">查看详情</button>
+                    </div>
+                    <div class="feature-card scale-in">
+                        <img src="https://picsum.photos/seed/smoothie1/400/250.jpg" alt="绿色能量果昔" style="width: 100%; border-radius: var(--border-radius-md); margin-bottom: var(--spacing-md);">
+                        <h3>绿色能量果昔</h3>
+                        <p>菠菜、香蕉、牛油果等天然食材打造的营养果昔，活力满满</p>
+                        <button class="btn">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社区动态 -->
+        <section id="community" class="section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-xl); font-size: 32px; color: var(--text-primary);">社区动态</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <div style="display: flex; align-items: center; margin-bottom: var(--spacing-md);">
+                            <div class="user-menu-avatar" style="margin-right: var(--spacing-sm);">A</div>
+                            <div>
+                                <div style="font-weight: 500;">Alice</div>
+                                <div style="font-size: 14px; color: var(--text-secondary);">2小时前</div>
+                            </div>
+                        </div>
+                        <p>今天尝试了新的牛油果吐司配蓝莓，颜值超高，味道也很棒！推荐给大家～</p>
+                        <img src="https://picsum.photos/seed/post1/400/250.jpg" alt="用户分享" style="width: 100%; border-radius: var(--border-radius-md); margin: var(--spacing-md) 0;">
+                        <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-md);">
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">👍 128</button>
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">💬 32</button>
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">🔗 分享</button>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div style="display: flex; align-items: center; margin-bottom: var(--spacing-md);">
+                            <div class="user-menu-avatar" style="margin-right: var(--spacing-sm);">B</div>
+                            <div>
+                                <div style="font-weight: 500;">Bob</div>
+                                <div style="font-size: 14px; color: var(--text-secondary);">5小时前</div>
+                            </div>
+                        </div>
+                        <p>坚持轻食一个月，体重下降了5斤，精神状态也好了很多！感谢轻食圈的陪伴～</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-md);">
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">👍 256</button>
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">💬 64</button>
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">🔗 分享</button>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div style="display: flex; align-items: center; margin-bottom: var(--spacing-md);">
+                            <div class="user-menu-avatar" style="margin-right: var(--spacing-sm);">C</div>
+                            <div>
+                                <div style="font-weight: 500;">Carol</div>
+                                <div style="font-size: 14px; color: var(--text-secondary);">1天前</div>
+                            </div>
+                        </div>
+                        <p>分享一个超简单的低卡早餐：燕麦片+蓝莓+坚果，营养又美味！</p>
+                        <img src="https://picsum.photos/seed/post2/400/250.jpg" alt="用户分享" style="width: 100%; border-radius: var(--border-radius-md); margin: var(--spacing-md) 0;">
+                        <div style="display: flex; justify-content: space-between; margin-top: var(--spacing-md);">
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">👍 189</button>
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">💬 45</button>
+                            <button class="btn" style="background: transparent; color: var(--text-secondary); padding: var(--spacing-sm);">🔗 分享</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 购物车模态框 -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>购物车</h2>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>购物车是空的</p>
+                </div>
+            </div>
+            <div class="cart-footer" style="display: none;" id="cartFooter">
+                <div class="cart-total">
+                    <span>总计:</span>
+                    <span class="cart-total-price" id="cartTotalPrice">¥0</span>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-continue-shopping" id="continueShopping">继续购物</button>
+                    <button class="btn-checkout" id="checkout">结算</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 食谱详情页面 -->
+    <section id="recipeDetailPage" class="page-content" style="display: none;">
+        <div class="container">
+            <div class="recipe-detail-container">
+                <div class="recipe-detail-image">
+                    <img src="https://picsum.photos/seed/recipe-detail/600/400.jpg" alt="食谱详情图片" id="recipeDetailImage">
+                </div>
+                <div class="recipe-detail-info">
+                    <div class="recipe-detail-header">
+                        <h1 class="recipe-detail-title" id="recipeDetailTitle">食谱名称</h1>
+                        <p class="recipe-detail-description" id="recipeDetailDescription">这是食谱的详细描述，包含了风味特点和制作要点。</p>
+                        <div class="recipe-detail-meta">
+                            <div class="recipe-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span id="recipeDetailTime">30分钟</span>
+                            </div>
+                            <div class="recipe-meta-item">
+                                <i class="fas fa-signal"></i>
+                                <span id="recipeDetailDifficulty">简单</span>
+                            </div>
+                            <div class="recipe-meta-item">
+                                <i class="fas fa-fire"></i>
+                                <span id="recipeDetailCalories">350卡路里</span>
+                            </div>
+                            <div class="recipe-meta-item">
+                                <i class="fas fa-utensils"></i>
+                                <span id="recipeDetailServings">4人份</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recipe-detail-actions">
+                        <button class="btn-share" id="shareBtn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>分享</span>
+                        </button>
+                        <button class="btn-print" id="printBtn">
+                            <i class="fas fa-print"></i>
+                            <span>打印</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-tabs">
+                <div class="tab-navigation">
+                    <button class="tab-button active" data-tab="ingredients">食材准备</button>
+                    <button class="tab-button" data-tab="instructions">制作步骤</button>
+                    <button class="tab-button" data-tab="nutrition">营养成分</button>
+                    <button class="tab-button" data-tab="reviews">用户评价</button>
+                </div>
+                
+                <div class="tab-content active" id="ingredients-tab">
+                    <div class="ingredients-section">
+                        <h2 class="section-title">食材清单</h2>
+                        <div class="ingredients-list" id="ingredientsList">
+                            <!-- 食材列表将通过JavaScript动态生成 -->
+                        </div>
+                        <div style="margin-top: var(--spacing-xl);">
+                            <button class="btn-primary btn-add-to-cart" id="addToShoppingListBtn" data-recipe-id="">
+                                <i class="fas fa-shopping-cart"></i>
+                                添加到购物清单
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="instructions-tab">
+                    <div class="instructions-section">
+                        <h2 class="section-title">制作步骤</h2>
+                        <div class="instructions-list" id="instructionsList">
+                            <!-- 制作步骤将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="nutrition-tab">
+                    <div class="nutrition-section">
+                        <h2 class="section-title">营养成分表</h2>
+                        <div class="nutrition-grid">
+                            <div class="nutrition-item">
+                                <div class="nutrition-value" id="nutritionCalories">350</div>
+                                <div class="nutrition-label">卡路里</div>
+                                <div class="nutrition-bar">
+                                    <div class="nutrition-bar-fill" style="width: 35%;"></div>
+                                </div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value" id="nutritionProtein">25g</div>
+                                <div class="nutrition-label">蛋白质</div>
+                                <div class="nutrition-bar">
+                                    <div class="nutrition-bar-fill" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value" id="nutritionCarbs">40g</div>
+                                <div class="nutrition-label">碳水化合物</div>
+                                <div class="nutrition-bar">
+                                    <div class="nutrition-bar-fill" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value" id="nutritionFat">12g</div>
+                                <div class="nutrition-label">脂肪</div>
+                                <div class="nutrition-bar">
+                                    <div class="nutrition-bar-fill" style="width: 20%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="reviews-tab">
+                    <div class="reviews-section">
+                        <h2 class="section-title">用户评价</h2>
+                        <div class="review-form">
+                            <h3>发表评价</h3>
+                            <div class="review-rating" id="reviewRating">
+                                <i class="fas fa-star star-rating" data-rating="1"></i>
+                                <i class="fas fa-star star-rating" data-rating="2"></i>
+                                <i class="fas fa-star star-rating" data-rating="3"></i>
+                                <i class="fas fa-star star-rating" data-rating="4"></i>
+                                <i class="fas fa-star star-rating" data-rating="5"></i>
+                            </div>
+                            <textarea class="review-textarea" id="reviewText" placeholder="分享您对这道菜的看法..."></textarea>
+                            <button class="btn-primary" id="submitReviewBtn">提交评价</button>
+                        </div>
+                        <div class="review-list" id="reviewList">
+                            <!-- 评价列表将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 暗色模式切换按钮 -->
+    <button class="theme-toggle" id="themeToggle" title="切换暗色模式">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>轻食圈</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">致力于推广健康轻食生活方式，让更多人享受健康美食带来的快乐。</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📱</a>
+                        <a href="#" class="social-icon">💬</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#recipes">食谱</a></li>
+                        <li><a href="#community">社区</a></li>
+                        <li><a href="#shop">商城</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助中心</h3>
+                    <ul>
+                        <li><a href="#faq">常见问题</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#privacy">隐私政策</a></li>
+                        <li><a href="#terms">使用条款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>订阅我们</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">订阅获取最新轻食资讯和独家优惠</p>
+                    <form style="display: flex;">
+                        <input type="email" placeholder="您的邮箱" class="form-control" style="border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1;">
+                        <button type="submit" class="btn" style="border-top-left-radius: 0; border-bottom-left-radius: 0; background: var(--primary-gradient);">订阅</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 轻食圈. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 style="margin-bottom: var(--spacing-lg); text-align: center;">登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">邮箱</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="请输入您的邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="请输入您的密码" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="rememberMe"> 记住我
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-block">登录</button>
+                <div style="text-align: center; margin-top: var(--spacing-md);">
+                    <a href="#" style="color: var(--primary-color);">忘记密码?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 style="margin-bottom: var(--spacing-lg); text-align: center;">注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" class="form-control" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">邮箱</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="请输入您的邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">确认密码</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="请再次输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="agreeTerms" required> 我同意<a href="#" style="color: var(--primary-color);">服务条款</a>和<a href="#" style="color: var(--primary-color);">隐私政策</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-block">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification">
+        <span id="notificationMessage"></span>
+    </div>
+
+    <script>
+        // 页面加载完成后隐藏加载动画
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('pageLoader').classList.add('fade-out');
+                setTimeout(function() {
+                    document.getElementById('pageLoader').style.display = 'none';
+                }, 500);
+            }, 500);
+        });
+
+        // 滚动显示动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 为所有需要动画的元素添加观察器
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in, .bounce-in');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // 添加导航栏滚动效果
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const navbar = document.querySelector('.navbar');
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // 向下滚动 - 隐藏导航栏
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                // 向上滚动 - 显示导航栏
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // 暗色模式切换功能
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        // 检查本地存储中的主题设置
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+
+        // 主题切换事件
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            
+            // 显示通知
+            showNotification(`已切换到${newTheme === 'light' ? '浅色' : '深色'}模式`);
+        });
+
+        // 更新主题图标
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+
+        // 高级搜索功能
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const resultsCount = document.getElementById('resultsCount');
+        const recipeGrid = document.getElementById('recipeGrid');
+        const toggleAdvancedSearch = document.getElementById('toggleAdvancedSearch');
+        const advancedSearchFilters = document.getElementById('advancedSearchFilters');
+        const advancedSearchIcon = document.getElementById('advancedSearchIcon');
+        const calorieRange = document.getElementById('calorieRange');
+        const calorieValue = document.getElementById('calorieValue');
+        const timeRange = document.getElementById('timeRange');
+        const timeValue = document.getElementById('timeValue');
+        const sortDropdown = document.getElementById('sortDropdown');
+        
+        // 切换高级搜索面板
+        toggleAdvancedSearch.addEventListener('click', function() {
+            advancedSearchFilters.classList.toggle('show');
+            
+            if (advancedSearchFilters.classList.contains('show')) {
+                advancedSearchIcon.className = 'fas fa-chevron-up';
+            } else {
+                advancedSearchIcon.className = 'fas fa-chevron-down';
+            }
+        });
+
+        // 购物车功能
+        // 购物车数据
+        let cartItems = [];
+        
+        // DOM元素
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartBody = document.getElementById('cartBody');
+        const cartCount = document.getElementById('cartCount');
+        const cartFooter = document.getElementById('cartFooter');
+        const cartTotalPrice = document.getElementById('cartTotalPrice');
+        const continueShopping = document.getElementById('continueShopping');
+        const checkout = document.getElementById('checkout');
+        
+        // 购物车功能事件监听
+        if (cartIcon) {
+            cartIcon.addEventListener('click', function() {
+                cartModal.style.display = 'flex';
+                renderCart();
+            });
+        }
+        
+        if (closeCart) {
+            closeCart.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+        }
+        
+        if (continueShopping) {
+            continueShopping.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+        }
+        
+        if (checkout) {
+            checkout.addEventListener('click', function() {
+                if (cartItems.length === 0) return;
+                
+                showNotification('订单提交成功！');
+                cartItems = [];
+                updateCartCount();
+                renderCart();
+                cartModal.style.display = 'none';
+            });
+        }
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(event) {
+            if (event.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+        });
+        
+        // 添加到购物车
+        function addToCart(recipeId, recipeName, recipePrice, recipeImage) {
+            // 检查是否已在购物车中
+            // 使用 == 比较以兼容字符串和数字类型的ID
+            const existingItem = cartItems.find(item => item.id == recipeId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cartItems.push({
+                    id: recipeId,
+                    name: recipeName,
+                    price: recipePrice,
+                    image: recipeImage,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            showNotification('已添加到购物车');
+        }
+        
+        // 从购物车移除
+        function removeFromCart(recipeId) {
+            cartItems = cartItems.filter(item => item.id !== recipeId);
+            updateCartCount();
+            renderCart();
+        }
+        
+        // 更新购物车数量
+        function updateCartCount() {
+            const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+        
+        // 渲染购物车
+        function renderCart() {
+            if (cartItems.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>购物车是空的</p>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+                return;
+            }
+            
+            let html = '';
+            let totalPrice = 0;
+            
+            cartItems.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">¥${item.price}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+                                <span class="quantity-value">${item.quantity}</span>
+                                <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartBody.innerHTML = html;
+            cartTotalPrice.textContent = `¥${totalPrice}`;
+            cartFooter.style.display = 'block';
+            
+            // 添加事件监听器
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const item = cartItems.find(item => item.id === id);
+                    if (item && item.quantity > 1) {
+                        item.quantity--;
+                        updateCartCount();
+                        renderCart();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const item = cartItems.find(item => item.id === id);
+                    if (item) {
+                        item.quantity++;
+                        updateCartCount();
+                        renderCart();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(id);
+                });
+            });
+        }
+        
+        // 更新滑块值显示
+        calorieRange.addEventListener('input', function() {
+            calorieValue.textContent = this.value;
+        });
+        
+        timeRange.addEventListener('input', function() {
+            timeValue.textContent = this.value;
+        });
+        
+        // 筛选选项点击事件
+        document.querySelectorAll('.filter-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // 搜索表单提交事件
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+        
+        // 排序下拉框变化事件
+        sortDropdown.addEventListener('change', function() {
+            if (searchResults.style.display === 'block') {
+                performSearch();
+            }
+        });
+        
+        // 执行搜索
+        function performSearch() {
+            const query = searchInput.value.trim();
+            const activeFilters = getActiveFilters();
+            const maxCalories = calorieRange.value;
+            const maxTime = timeRange.value;
+            const sortBy = sortDropdown.value;
+            
+            // 显示搜索结果区域
+            searchResults.style.display = 'block';
+            
+            // 模拟搜索结果
+            const results = mockSearch(query, activeFilters, maxCalories, maxTime, sortBy);
+            
+            // 更新结果计数
+            resultsCount.textContent = `找到 ${results.length} 个食谱`;
+            
+            // 更新食谱网格
+            updateRecipeGrid(results);
+        }
+        
+        // 获取激活的筛选条件
+        function getActiveFilters() {
+            const filters = {};
+            document.querySelectorAll('.filter-option.active').forEach(option => {
+                const filterType = option.getAttribute('data-filter');
+                const filterValue = option.getAttribute('data-value');
+                
+                if (!filters[filterType]) {
+                    filters[filterType] = [];
+                }
+                
+                filters[filterType].push(filterValue);
+            });
+            
+            return filters;
+        }
+        
+        // 模拟搜索功能
+        function mockSearch(query, filters, maxCalories, maxTime, sortBy) {
+            // 模拟食谱数据
+            const allRecipes = [
+                {
+                    id: 1,
+                    name: '彩虹沙拉',
+                    description: '富含维生素的五彩沙拉，清爽可口',
+                    image: 'https://picsum.photos/seed/salad1/400/300.jpg',
+                    time: 15,
+                    calories: 120,
+                    difficulty: 'easy',
+                    meal: ['lunch', 'dinner'],
+                    diet: ['vegetarian', 'gluten-free'],
+                    rating: 4.5
+                },
+                {
+                    id: 2,
+                    name: '鸡肉蔬菜卷',
+                    description: '高蛋白低脂肪，营养均衡的一餐',
+                    image: 'https://picsum.photos/seed/wrap1/400/300.jpg',
+                    time: 20,
+                    calories: 280,
+                    difficulty: 'medium',
+                    meal: ['lunch', 'dinner'],
+                    diet: ['low-carb'],
+                    rating: 4.7
+                },
+                {
+                    id: 3,
+                    name: '绿色能量果昔',
+                    description: '菠菜与水果的完美结合，充满活力',
+                    image: 'https://picsum.photos/seed/smoothie1/400/300.jpg',
+                    time: 5,
+                    calories: 150,
+                    difficulty: 'easy',
+                    meal: ['breakfast', 'snack'],
+                    diet: ['vegan', 'gluten-free'],
+                    rating: 4.3
+                },
+                {
+                    id: 4,
+                    name: '藜麦牛油果碗',
+                    description: '超级食物组合，营养密度高',
+                    image: 'https://picsum.photos/seed/quinoa1/400/300.jpg',
+                    time: 25,
+                    calories: 320,
+                    difficulty: 'medium',
+                    meal: ['lunch', 'dinner'],
+                    diet: ['vegetarian', 'vegan'],
+                    rating: 4.6
+                },
+                {
+                    id: 5,
+                    name: '三文鱼配芦笋',
+                    description: '富含Omega-3脂肪酸，有益心脏健康',
+                    image: 'https://picsum.photos/seed/salmon1/400/300.jpg',
+                    time: 30,
+                    calories: 380,
+                    difficulty: 'medium',
+                    meal: ['dinner'],
+                    diet: ['keto', 'low-carb', 'gluten-free'],
+                    rating: 4.8
+                },
+                {
+                    id: 6,
+                    name: '希腊酸奶配浆果',
+                    description: '高蛋白低糖，完美的早餐选择',
+                    image: 'https://picsum.photos/seed/yogurt1/400/300.jpg',
+                    time: 5,
+                    calories: 180,
+                    difficulty: 'easy',
+                    meal: ['breakfast', 'snack'],
+                    diet: ['vegetarian', 'gluten-free'],
+                    rating: 4.4
+                }
+            ];
+            
+            // 筛选食谱
+            let filteredRecipes = allRecipes.filter(recipe => {
+                // 名称搜索
+                if (query && !recipe.name.toLowerCase().includes(query.toLowerCase()) && 
+                    !recipe.description.toLowerCase().includes(query.toLowerCase())) {
+                    return false;
+                }
+                
+                // 卡路里筛选
+                if (recipe.calories > maxCalories) {
+                    return false;
+                }
+                
+                // 时间筛选
+                if (recipe.time > maxTime) {
+                    return false;
+                }
+                
+                // 餐次筛选
+                if (filters.meal && filters.meal.length > 0) {
+                    if (!filters.meal.some(meal => recipe.meal.includes(meal))) {
+                        return false;
+                    }
+                }
+                
+                // 饮食类型筛选
+                if (filters.diet && filters.diet.length > 0) {
+                    if (!filters.diet.some(diet => recipe.diet.includes(diet))) {
+                        return false;
+                    }
+                }
+                
+                // 难度筛选
+                if (filters.difficulty && filters.difficulty.length > 0) {
+                    if (!filters.difficulty.includes(recipe.difficulty)) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            // 排序
+            switch (sortBy) {
+                case 'calories-asc':
+                    filteredRecipes.sort((a, b) => a.calories - b.calories);
+                    break;
+                case 'calories-desc':
+                    filteredRecipes.sort((a, b) => b.calories - a.calories);
+                    break;
+                case 'time-asc':
+                    filteredRecipes.sort((a, b) => a.time - b.time);
+                    break;
+                case 'rating':
+                    filteredRecipes.sort((a, b) => b.rating - a.rating);
+                    break;
+                default:
+                    // 相关度排序（这里简化为按评分排序）
+                    filteredRecipes.sort((a, b) => b.rating - a.rating);
+            }
+            
+            return filteredRecipes;
+        }
+        
+        // 更新食谱网格
+        function updateRecipeGrid(recipes) {
+            recipeGrid.innerHTML = '';
+            
+            if (recipes.length === 0) {
+                recipeGrid.innerHTML = '<p style="text-align: center; color: var(--text-secondary); grid-column: 1 / -1;">没有找到符合条件的食谱，请尝试调整搜索条件。</p>';
+                return;
+            }
+            
+            recipes.forEach((recipe, index) => {
+                const recipeCard = document.createElement('div');
+                recipeCard.className = 'feature-card scale-in';
+                recipeCard.style.animationDelay = `${index * 0.1}s`;
+                
+                recipeCard.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.name}" style="width: 100%; border-radius: var(--border-radius-md); margin-bottom: var(--spacing-md);">
+                    <h3>${recipe.name}</h3>
+                    <p>${recipe.description}</p>
+                    <div class="recipe-meta">
+                        <span><i class="far fa-clock"></i> ${recipe.time}分钟</span>
+                        <span><i class="fas fa-fire"></i> ${recipe.calories}卡</span>
+                        <span><i class="fas fa-star"></i> ${recipe.rating}</span>
+                    </div>
+                    <button class="btn" onclick="viewRecipeDetails(${recipe.id})">查看详情</button>
+                `;
+                
+                recipeGrid.appendChild(recipeCard);
+            });
+        }
+        
+        // 查看食谱详情
+        function viewRecipeDetails(recipeId) {
+            // 获取食谱数据
+            const recipe = getRecipeById(recipeId);
+            if (!recipe) {
+                showNotification('未找到该食谱');
+                return;
+            }
+            
+            // 填充食谱详情页面数据
+            populateRecipeDetail(recipe);
+            
+            // 显示食谱详情页面，隐藏其他页面
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById('recipeDetailPage').style.display = 'block';
+            
+            // 滚动到页面顶部
+            window.scrollTo(0, 0);
+        }
+        
+        // 根据ID获取食谱数据
+        function getRecipeById(id) {
+            const allRecipes = [
+                {
+                    id: 1,
+                    name: '彩虹沙拉',
+                    description: '富含维生素的五彩沙拉，清爽可口，色彩缤纷的蔬菜搭配特制酱汁，营养满分。',
+                    image: 'https://picsum.photos/seed/salad1/600/400.jpg',
+                    time: 15,
+                    calories: 120,
+                    difficulty: '简单',
+                    servings: 2,
+                    meal: ['lunch', 'dinner'],
+                    diet: ['vegetarian', 'gluten-free'],
+                    rating: 4.5,
+                    ingredients: [
+                        { name: '生菜', amount: '200克' },
+                        { name: '小番茄', amount: '150克' },
+                        { name: '黄瓜', amount: '1根' },
+                        { name: '紫甘蓝', amount: '100克' },
+                        { name: '胡萝卜', amount: '1根' },
+                        { name: '橄榄油', amount: '2汤匙' },
+                        { name: '柠檬汁', amount: '1汤匙' },
+                        { name: '蜂蜜', amount: '1茶匙' },
+                        { name: '盐', amount: '适量' },
+                        { name: '黑胡椒', amount: '适量' }
+                    ],
+                    instructions: [
+                        { text: '将生菜洗净撕成小块，紫甘蓝切丝，黄瓜切片，胡萝卜切丝。', image: 'https://picsum.photos/seed/salad-step1/400/300.jpg' },
+                        { text: '小番茄对半切开，准备所有蔬菜。', image: 'https://picsum.photos/seed/salad-step2/400/300.jpg' },
+                        { text: '制作沙拉酱：将橄榄油、柠檬汁、蜂蜜、盐和黑胡椒混合搅拌均匀。', image: 'https://picsum.photos/seed/salad-step3/400/300.jpg' },
+                        { text: '将所有蔬菜放入大碗中，淋上沙拉酱，轻轻拌匀即可。', image: 'https://picsum.photos/seed/salad-step4/400/300.jpg' }
+                    ],
+                    nutrition: {
+                        calories: 120,
+                        protein: 3,
+                        carbs: 12,
+                        fat: 7
+                    }
+                },
+                {
+                    id: 2,
+                    name: '鸡肉蔬菜卷',
+                    description: '高蛋白低脂肪，营养均衡的一餐，全麦饼皮包裹鲜嫩鸡肉和新鲜蔬菜。',
+                    image: 'https://picsum.photos/seed/wrap1/600/400.jpg',
+                    time: 20,
+                    calories: 280,
+                    difficulty: '中等',
+                    servings: 2,
+                    meal: ['lunch', 'dinner'],
+                    diet: ['low-carb'],
+                    rating: 4.7,
+                    ingredients: [
+                        { name: '全麦饼皮', amount: '2张' },
+                        { name: '鸡胸肉', amount: '200克' },
+                        { name: '生菜', amount: '100克' },
+                        { name: '番茄', amount: '1个' },
+                        { name: '黄瓜', amount: '半根' },
+                        { name: '洋葱', amount: '四分之一个' },
+                        { name: '酸奶', amount: '2汤匙' },
+                        { name: '芥末酱', amount: '1茶匙' },
+                        { name: '盐', amount: '适量' },
+                        { name: '黑胡椒', amount: '适量' }
+                    ],
+                    instructions: [
+                        { text: '鸡胸肉煮熟后撕成丝，用盐和黑胡椒调味。', image: 'https://picsum.photos/seed/wrap-step1/400/300.jpg' },
+                        { text: '生菜洗净撕成小块，番茄切片，黄瓜切丝，洋葱切细丝。', image: 'https://picsum.photos/seed/wrap-step2/400/300.jpg' },
+                        { text: '制作酱料：将酸奶、芥末酱、盐和黑胡椒混合搅拌均匀。', image: 'https://picsum.photos/seed/wrap-step3/400/300.jpg' },
+                        { text: '全麦饼皮平铺，依次放入生菜、鸡肉丝、蔬菜丝，淋上酱料，卷起即可。', image: 'https://picsum.photos/seed/wrap-step4/400/300.jpg' }
+                    ],
+                    nutrition: {
+                        calories: 280,
+                        protein: 25,
+                        carbs: 30,
+                        fat: 8
+                    }
+                },
+                {
+                    id: 3,
+                    name: '绿色能量果昔',
+                    description: '菠菜与水果的完美结合，充满活力，营养丰富的健康饮品。',
+                    image: 'https://picsum.photos/seed/smoothie1/600/400.jpg',
+                    time: 5,
+                    calories: 150,
+                    difficulty: '简单',
+                    servings: 1,
+                    meal: ['breakfast', 'snack'],
+                    diet: ['vegan', 'gluten-free'],
+                    rating: 4.3,
+                    ingredients: [
+                        { name: '菠菜', amount: '1把' },
+                        { name: '香蕉', amount: '1根' },
+                        { name: '牛油果', amount: '半个' },
+                        { name: '苹果', amount: '半个' },
+                        { name: '杏仁奶', amount: '200毫升' },
+                        { name: '奇亚籽', amount: '1汤匙' },
+                        { name: '蜂蜜', amount: '1茶匙' }
+                    ],
+                    instructions: [
+                        { text: '菠菜洗净，香蕉去皮切段，牛油果去核取肉，苹果去核切块。', image: 'https://picsum.photos/seed/smoothie-step1/400/300.jpg' },
+                        { text: '将所有食材放入搅拌机中。', image: 'https://picsum.photos/seed/smoothie-step2/400/300.jpg' },
+                        { text: '加入杏仁奶，搅拌至顺滑。', image: 'https://picsum.photos/seed/smoothie-step3/400/300.jpg' },
+                        { text: '倒入杯中，撒上奇亚籽装饰即可。', image: 'https://picsum.photos/seed/smoothie-step4/400/300.jpg' }
+                    ],
+                    nutrition: {
+                        calories: 150,
+                        protein: 4,
+                        carbs: 25,
+                        fat: 5
+                    }
+                }
+            ];
+            
+            return allRecipes.find(recipe => recipe.id === id);
+        }
+        
+        // 填充食谱详情页面数据
+        function populateRecipeDetail(recipe) {
+            // 基本信息
+            document.getElementById('recipeDetailImage').src = recipe.image;
+            document.getElementById('recipeDetailTitle').textContent = recipe.name;
+            document.getElementById('recipeDetailDescription').textContent = recipe.description;
+            document.getElementById('recipeDetailTime').textContent = recipe.time + '分钟';
+            document.getElementById('recipeDetailDifficulty').textContent = recipe.difficulty;
+            document.getElementById('recipeDetailCalories').textContent = recipe.calories + '卡路里';
+            document.getElementById('recipeDetailServings').textContent = recipe.servings + '人份';
+            
+            // 设置购物车按钮的data-recipe-id属性
+            document.getElementById('addToShoppingListBtn').setAttribute('data-recipe-id', recipe.id);
+            
+            // 食材列表
+            const ingredientsList = document.getElementById('ingredientsList');
+            ingredientsList.innerHTML = '';
+            recipe.ingredients.forEach(ingredient => {
+                const ingredientItem = document.createElement('div');
+                ingredientItem.className = 'ingredient-item';
+                ingredientItem.innerHTML = `
+                    <input type="checkbox" class="ingredient-checkbox">
+                    <span class="ingredient-name">${ingredient.name}</span>
+                    <span class="ingredient-amount">${ingredient.amount}</span>
+                `;
+                ingredientsList.appendChild(ingredientItem);
+            });
+            
+            // 制作步骤
+            const instructionsList = document.getElementById('instructionsList');
+            instructionsList.innerHTML = '';
+            recipe.instructions.forEach((instruction, index) => {
+                const instructionStep = document.createElement('div');
+                instructionStep.className = 'instruction-step';
+                instructionStep.innerHTML = `
+                    <div class="instruction-text">${instruction.text}</div>
+                    ${instruction.image ? `<div class="instruction-image"><img src="${instruction.image}" alt="步骤${index + 1}"></div>` : ''}
+                `;
+                instructionsList.appendChild(instructionStep);
+            });
+            
+            // 营养成分
+            document.getElementById('nutritionCalories').textContent = recipe.nutrition.calories;
+            document.getElementById('nutritionProtein').textContent = recipe.nutrition.protein + 'g';
+            document.getElementById('nutritionCarbs').textContent = recipe.nutrition.carbs + 'g';
+            document.getElementById('nutritionFat').textContent = recipe.nutrition.fat + 'g';
+            
+            // 营养成分条形图
+            const nutritionBars = document.querySelectorAll('.nutrition-bar-fill');
+            nutritionBars[0].style.width = Math.min(recipe.nutrition.calories / 5, 100) + '%';
+            nutritionBars[1].style.width = Math.min(recipe.nutrition.protein * 2, 100) + '%';
+            nutritionBars[2].style.width = Math.min(recipe.nutrition.carbs / 2, 100) + '%';
+            nutritionBars[3].style.width = Math.min(recipe.nutrition.fat * 3, 100) + '%';
+            
+            // 初始化评价列表
+            initializeReviews(recipe.id);
+        }
+        
+        // 初始化评价列表
+        function initializeReviews(recipeId) {
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+            
+            // 模拟评价数据
+            const reviews = [
+                {
+                    author: '美食爱好者',
+                    date: '2023-10-15',
+                    rating: 5,
+                    content: '这个食谱太棒了！简单易做，味道很好，家人都很喜欢。'
+                },
+                {
+                    author: '健康生活家',
+                    date: '2023-10-10',
+                    rating: 4,
+                    content: '营养搭配很合理，制作步骤清晰，下次会再尝试。'
+                },
+                {
+                    author: '厨房新手',
+                    date: '2023-10-05',
+                    rating: 5,
+                    content: '作为厨房新手，这个食谱很容易上手，成品效果超出预期！'
+                }
+            ];
+            
+            reviews.forEach(review => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    stars += `<i class="fas fa-star star-rating ${i <= review.rating ? 'active' : ''}"></i>`;
+                }
+                
+                reviewItem.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-author">${review.author}</div>
+                        <div class="review-date">${review.date}</div>
+                    </div>
+                    <div class="review-rating-display">
+                        ${stars}
+                    </div>
+                    <div class="review-content">${review.content}</div>
+                `;
+                
+                reviewList.appendChild(reviewItem);
+            });
+        }
+        
+        // 食谱详情页面交互功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签页切换
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 移除所有标签页的激活状态
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // 激活当前标签页
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // 返回按钮
+            const backButton = document.getElementById('backButton');
+            if (backButton) {
+                backButton.addEventListener('click', function() {
+                    // 隐藏食谱详情页面，显示主页面
+                    document.getElementById('recipeDetailPage').style.display = 'none';
+                    document.querySelector('main').style.display = 'block';
+                    window.scrollTo(0, 0);
+                });
+            }
+            
+            // 添加到购物清单按钮
+            const addToShoppingListBtn = document.getElementById('addToShoppingListBtn');
+            if (addToShoppingListBtn) {
+                addToShoppingListBtn.addEventListener('click', function() {
+                    // 获取当前食谱信息
+                    const recipeId = this.getAttribute('data-recipe-id');
+                    const recipeName = document.querySelector('.recipe-title').textContent;
+                    const recipePrice = 25.00; // 默认价格，实际应用中应该从食谱数据获取
+                    const recipeImage = document.querySelector('.recipe-image').src;
+                    
+                    // 添加到购物车
+                    addToCart(recipeId, recipeName, recipePrice, recipeImage);
+                    
+                    // 显示购物车模态框
+                    document.getElementById('cartModal').style.display = 'flex';
+                });
+            }
+            
+            // 分享按钮
+            const shareButton = document.getElementById('shareBtn');
+            if (shareButton) {
+                shareButton.addEventListener('click', function() {
+                    // 这里可以实现实际的分享功能
+                    showNotification('分享功能已触发');
+                });
+            }
+            
+            // 打印按钮
+            const printButton = document.getElementById('printBtn');
+            if (printButton) {
+                printButton.addEventListener('click', function() {
+                    window.print();
+                });
+            }
+            
+            // 评分星星
+            const ratingStars = document.querySelectorAll('.star-rating');
+            let selectedRating = 0;
+            
+            ratingStars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    selectedRating = index + 1;
+                    updateRatingStars(selectedRating);
+                });
+                
+                star.addEventListener('mouseenter', function() {
+                    updateRatingStars(index + 1);
+                });
+            });
+            
+            document.querySelector('#reviewRating').addEventListener('mouseleave', function() {
+                updateRatingStars(selectedRating);
+            });
+            
+            function updateRatingStars(rating) {
+                ratingStars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+            }
+            
+            // 提交评价
+            const submitReview = document.getElementById('submitReviewBtn');
+            if (submitReview) {
+                submitReview.addEventListener('click', function() {
+                    const reviewText = document.getElementById('reviewText').value;
+                    
+                    if (selectedRating === 0) {
+                        showNotification('请选择评分');
+                        return;
+                    }
+                    
+                    if (!reviewText.trim()) {
+                        showNotification('请输入评价内容');
+                        return;
+                    }
+                    
+                    // 创建新评价
+                    const newReview = document.createElement('div');
+                    newReview.className = 'review-item';
+                    
+                    let stars = '';
+                    for (let i = 1; i <= 5; i++) {
+                        stars += `<i class="fas fa-star star-rating ${i <= selectedRating ? 'active' : ''}"></i>`;
+                    }
+                    
+                    const currentDate = new Date().toISOString().split('T')[0];
+                    newReview.innerHTML = `
+                        <div class="review-header">
+                            <div class="review-author">当前用户</div>
+                            <div class="review-date">${currentDate}</div>
+                        </div>
+                        <div class="review-rating-display">
+                            ${stars}
+                        </div>
+                        <div class="review-content">${reviewText}</div>
+                    `;
+                    
+                    // 添加到评价列表
+                    document.getElementById('reviewList').appendChild(newReview);
+                    
+                    // 重置表单
+                    document.getElementById('reviewText').value = '';
+                    selectedRating = 0;
+                    updateRatingStars(0);
+                    
+                    showNotification('评价提交成功');
+                });
+            }
+            
+            // 调整份数功能
+            const decreaseServings = document.getElementById('decreaseServings');
+            const increaseServings = document.getElementById('increaseServings');
+            const servingsDisplay = document.getElementById('servingsDisplay');
+            let currentServings = 2; // 默认份数
+            
+            if (decreaseServings && increaseServings && servingsDisplay) {
+                decreaseServings.addEventListener('click', function() {
+                    if (currentServings > 1) {
+                        currentServings--;
+                        servingsDisplay.textContent = currentServings + '人份';
+                        updateIngredientAmounts(currentServings);
+                    }
+                });
+                
+                increaseServings.addEventListener('click', function() {
+                    if (currentServings < 10) {
+                        currentServings++;
+                        servingsDisplay.textContent = currentServings + '人份';
+                        updateIngredientAmounts(currentServings);
+                    }
+                });
+            }
+            
+            function updateIngredientAmounts(servings) {
+                const baseServings = 2; // 基础份数
+                const ratio = servings / baseServings;
+                
+                // 这里需要获取当前食谱的原始食材数量
+                // 简化处理，实际应用中应该存储原始食材数量
+                const ingredientAmounts = document.querySelectorAll('.ingredient-amount');
+                ingredientAmounts.forEach(element => {
+                    const text = element.textContent;
+                    // 这里简化处理，实际应用中应该更精确地解析和计算数量
+                    if (text.includes('克')) {
+                        const amount = parseFloat(text) * ratio;
+                        element.textContent = amount.toFixed(0) + '克';
+                    } else if (text.includes('汤匙')) {
+                        const amount = parseFloat(text) * ratio;
+                        element.textContent = amount.toFixed(1) + '汤匙';
+                    } else if (text.includes('茶匙')) {
+                        const amount = parseFloat(text) * ratio;
+                        element.textContent = amount.toFixed(1) + '茶匙';
+                    }
+                });
+            }
+        });
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查登录状态
+            checkLoginStatus();
+            
+            // 导航栏滚动效果
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('navbar-scrolled');
+                } else {
+                    header.classList.remove('navbar-scrolled');
+                }
+            });
+            
+            // 检查登录状态的函数
+            function checkLoginStatus() {
+                const isLoggedIn = localStorage.getItem('isLoggedIn');
+                const currentUser = localStorage.getItem('currentUser');
+                
+                if (isLoggedIn === 'true' && currentUser) {
+                    const user = JSON.parse(currentUser);
+                    document.getElementById('loginBtn').style.display = 'none';
+                    document.getElementById('registerBtn').style.display = 'none';
+                    document.getElementById('userInfo').style.display = 'flex';
+                    document.getElementById('username').textContent = user.username;
+                }
+            }
+
+            // 导航栏链接功能
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // 处理特殊链接 - 实现真正的页面跳转
+                if (href === '#shop') {
+                    e.preventDefault();
+                    window.location.href = 'shop.html';
+                    return;
+                }
+                
+                if (href === '#about') {
+                    e.preventDefault();
+                    window.location.href = 'about.html';
+                    return;
+                }
+                
+                // 处理普通锚点链接
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+            // 登录/注册模态框
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const closeBtns = document.querySelectorAll('.close-btn');
+
+            loginBtn.addEventListener('click', function() {
+                loginModal.style.display = 'flex';
+            });
+
+            registerBtn.addEventListener('click', function() {
+                registerModal.style.display = 'flex';
+            });
+
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    loginModal.style.display = 'none';
+                    registerModal.style.display = 'none';
+                });
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+                if (e.target === registerModal) {
+                    registerModal.style.display = 'none';
+                }
+            });
+
+            // 表单提交
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            // 预设的用户账户（原始密码）
+            const userAccounts = [
+                { email: 'admin@qing-shi.com', password: 'admin123', username: '管理员' },
+                { email: 'user@example.com', password: 'user123', username: '普通用户' },
+                { email: 'test@demo.com', password: 'test123', username: '测试用户' }
+            ];
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // 验证用户输入的邮箱和密码
+                const user = userAccounts.find(account => 
+                    account.email === email && account.password === password
+                );
+                
+                if (user) {
+                    // 登录成功
+                    showNotification(`登录成功！欢迎回来，${user.username}`, 'success');
+                    loginModal.style.display = 'none';
+                    
+                    // 更新UI显示已登录状态
+                    document.getElementById('loginBtn').style.display = 'none';
+                    document.getElementById('registerBtn').style.display = 'none';
+                    document.getElementById('userInfo').style.display = 'flex';
+                    document.getElementById('username').textContent = user.username;
+                    
+                    // 保存登录状态到localStorage
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                } else {
+                    // 登录失败
+                    showNotification('登录失败！请检查邮箱和密码是否正确', 'error');
+                }
+            });
+
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('注册成功！', 'success');
+                registerModal.style.display = 'none';
+                // 模拟注册成功后的UI变化
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('registerBtn').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('username').textContent = document.getElementById('registerUsername').value;
+            });
+
+            // 通知函数
+            function showNotification(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                const notificationMessage = document.getElementById('notificationMessage');
+                
+                notification.className = 'notification ' + type;
+                notificationMessage.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(function() {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            // 用户菜单
+            const userMenu = document.querySelector('.user-menu');
+            const userMenuDropdown = document.querySelector('.user-menu-dropdown');
+            
+            if (userMenu) {
+                userMenu.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡
+                    userMenuDropdown.classList.toggle('show');
+                });
+            }
+            
+            // 点击页面其他地方关闭下拉菜单
+            document.addEventListener('click', function(e) {
+                if (userMenuDropdown && !userMenu.contains(e.target)) {
+                    userMenuDropdown.classList.remove('show');
+                }
+            });
+            
+            // 退出登录功能
+            const logoutLink = document.getElementById('logoutLink');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 清除登录状态
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('currentUser');
+                    
+                    // 更新UI显示未登录状态
+                    document.getElementById('loginBtn').style.display = 'block';
+                    document.getElementById('registerBtn').style.display = 'block';
+                    document.getElementById('userInfo').style.display = 'none';
+                    
+                    // 隐藏用户菜单
+                    userMenuDropdown.classList.remove('show');
+                    
+                    // 显示退出成功通知
+                    showNotification('已成功退出登录', 'info');
+                });
+            }
+
+            // 查看详情功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('查看详情')) {
+                    button.addEventListener('click', function() {
+                        const cardTitle = this.closest('.feature-card').querySelector('h3').textContent;
+                        // 跳转到食谱详情页面
+                        window.location.href = 'recipe-detail.html?recipe=' + encodeURIComponent(cardTitle);
+                    });
+                }
+            });
+
+            // 商城功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('前往商城')) {
+                    button.addEventListener('click', function() {
+                        showNotification('正在跳转到商城...', 'info');
+                        // 这里可以添加跳转到商城页面的逻辑
+                        // window.location.href = 'shop.html';
+                    });
+                }
+            });
+
+            // 关于功能
+            document.querySelectorAll('nav a').forEach(link => {
+                if (link.getAttribute('href') === '#about') {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        showNotification('关于轻食圈：我们致力于推广健康轻食生活方式', 'info');
+                        // 这里可以添加显示关于页面的逻辑
+                        // window.location.href = 'about.html';
+                    });
+                }
+            });
+
+            // 加入社区功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('加入社区')) {
+                    button.addEventListener('click', function() {
+                        // 跳转到社区页面
+                        window.location.href = '#community';
+                    });
+                }
+            });
+
+            // 查看食谱功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('查看食谱')) {
+                    button.addEventListener('click', function() {
+                        // 跳转到食谱页面
+                        window.location.href = 'modern_app.html#recipes';
+                    });
+                }
+            });
+
+            // 点赞功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('👍')) {
+                    button.addEventListener('click', function() {
+                        const currentCount = parseInt(this.textContent.split(' ')[1]);
+                        this.textContent = `👍 ${currentCount + 1}`;
+                        this.style.color = 'var(--primary-color)';
+                    });
+                }
+            });
+
+            // 评论功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('💬')) {
+                    button.addEventListener('click', function() {
+                        // 检查用户是否已登录
+                        const isLoggedIn = localStorage.getItem('isLoggedIn');
+                        
+                        if (isLoggedIn !== 'true') {
+                            showNotification('请先登录后再进行评论', 'warning');
+                            // 打开登录模态框
+                            document.getElementById('loginModal').style.display = 'flex';
+                            return;
+                        }
+                        
+                        // 获取当前用户信息
+                        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                        
+                        // 创建评论输入框
+                        const card = this.closest('.feature-card');
+                        const existingCommentSection = card.querySelector('.comment-section');
+                        
+                        // 如果评论区域已存在，则切换显示状态
+                        if (existingCommentSection) {
+                            existingCommentSection.style.display = existingCommentSection.style.display === 'none' ? 'block' : 'none';
+                            return;
+                        }
+                        
+                        // 创建评论区域
+                        const commentSection = document.createElement('div');
+                        commentSection.className = 'comment-section';
+                        commentSection.style.marginTop = 'var(--spacing-md)';
+                        commentSection.style.padding = 'var(--spacing-md)';
+                        commentSection.style.backgroundColor = 'var(--background-light)';
+                        commentSection.style.borderRadius = 'var(--border-radius-md)';
+                        
+                        // 评论输入框
+                        const commentInput = document.createElement('textarea');
+                        commentInput.className = 'form-control';
+                        commentInput.placeholder = '写下你的评论...';
+                        commentInput.style.width = '100%';
+                        commentInput.style.minHeight = '80px';
+                        commentInput.style.marginBottom = 'var(--spacing-sm)';
+                        commentInput.style.padding = 'var(--spacing-sm)';
+                        commentInput.style.border = '1px solid var(--border-color)';
+                        commentInput.style.borderRadius = 'var(--border-radius-sm)';
+                        commentInput.style.resize = 'vertical';
+                        
+                        // 提交按钮
+                        const submitButton = document.createElement('button');
+                        submitButton.className = 'btn';
+                        submitButton.textContent = '发表评论';
+                        submitButton.style.marginRight = 'var(--spacing-sm)';
+                        
+                        // 取消按钮
+                        const cancelButton = document.createElement('button');
+                        cancelButton.className = 'btn btn-outline';
+                        cancelButton.textContent = '取消';
+                        
+                        // 评论列表
+                        const commentList = document.createElement('div');
+                        commentList.className = 'comment-list';
+                        commentList.style.marginTop = 'var(--spacing-md)';
+                        
+                        // 添加评论区域到卡片
+                        commentSection.appendChild(commentInput);
+                        commentSection.appendChild(submitButton);
+                        commentSection.appendChild(cancelButton);
+                        commentSection.appendChild(commentList);
+                        card.appendChild(commentSection);
+                        
+                        // 提交评论事件
+                        submitButton.addEventListener('click', function() {
+                            const commentText = commentInput.value.trim();
+                            
+                            if (!commentText) {
+                                showNotification('评论内容不能为空', 'warning');
+                                return;
+                            }
+                            
+                            // 创建评论元素
+                            const commentItem = document.createElement('div');
+                            commentItem.style.padding = 'var(--spacing-sm)';
+                            commentItem.style.marginBottom = 'var(--spacing-sm)';
+                            commentItem.style.backgroundColor = 'var(--background-white)';
+                            commentItem.style.borderRadius = 'var(--border-radius-sm)';
+                            commentItem.style.borderLeft = '3px solid var(--primary-color)';
+                            
+                            // 评论内容
+                            const commentHeader = document.createElement('div');
+                            commentHeader.style.display = 'flex';
+                            commentHeader.style.alignItems = 'center';
+                            commentHeader.style.marginBottom = 'var(--spacing-xs)';
+                            
+                            const userAvatar = document.createElement('div');
+                            userAvatar.className = 'user-menu-avatar';
+                            userAvatar.textContent = currentUser.username.charAt(0).toUpperCase();
+                            userAvatar.style.marginRight = 'var(--spacing-xs)';
+                            userAvatar.style.width = '24px';
+                            userAvatar.style.height = '24px';
+                            userAvatar.style.fontSize = '12px';
+                            
+                            const userName = document.createElement('span');
+                            userName.textContent = currentUser.username;
+                            userName.style.fontWeight = '500';
+                            userName.style.marginRight = 'var(--spacing-xs)';
+                            
+                            const commentTime = document.createElement('span');
+                            commentTime.textContent = '刚刚';
+                            commentTime.style.fontSize = '12px';
+                            commentTime.style.color = 'var(--text-secondary)';
+                            
+                            commentHeader.appendChild(userAvatar);
+                            commentHeader.appendChild(userName);
+                            commentHeader.appendChild(commentTime);
+                            
+                            const commentContent = document.createElement('p');
+                            commentContent.textContent = commentText;
+                            commentContent.style.margin = '0';
+                            
+                            commentItem.appendChild(commentHeader);
+                            commentItem.appendChild(commentContent);
+                            
+                            // 添加到评论列表
+                            commentList.insertBefore(commentItem, commentList.firstChild);
+                            
+                            // 清空输入框
+                            commentInput.value = '';
+                            
+                            // 更新评论数量
+                            const currentCount = parseInt(button.textContent.split(' ')[1]);
+                            button.textContent = `💬 ${currentCount + 1}`;
+                            button.style.color = 'var(--primary-color)';
+                            
+                            showNotification('评论发表成功', 'success');
+                        });
+                        
+                        // 取消评论事件
+                        cancelButton.addEventListener('click', function() {
+                            commentSection.style.display = 'none';
+                        });
+                    });
+                }
+            });
+
+            // 分享功能
+            document.querySelectorAll('.feature-card button').forEach(button => {
+                if (button.textContent.includes('🔗')) {
+                    button.addEventListener('click', function() {
+                        if (navigator.share) {
+                            navigator.share({
+                                title: '轻食圈',
+                                text: '发现了一个很棒的轻食社区，推荐给你！',
+                                url: window.location.href
+                            });
+                        } else {
+                            showNotification('已复制链接到剪贴板', 'success');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商城 - 轻食圈</title>
+    <link rel="stylesheet" href="css/modern_style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 额外的内联样式用于覆盖Ant Design默认样式 */
+        .ant-btn-primary {
+            background: var(--primary-gradient) !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3) !important;
+        }
+        
+        .ant-btn-primary:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(46, 204, 113, 0.4) !important;
+        }
+        
+        .shop-hero {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+        }
+        
+        .shop-hero h1 {
+            font-size: 36px;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .shop-hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-lg);
+        }
+        
+        .search-bar {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: none;
+            border-radius: var(--border-radius-md);
+        }
+        
+        .search-bar button {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .search-bar button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+        
+        .category {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--bg-light);
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category:hover, .category.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: var(--spacing-md);
+        }
+        
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .product-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .price-current {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .price-original {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .stars {
+            color: #f39c12;
+        }
+        
+        .rating-count {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .product-actions button {
+            flex: 1;
+            padding: var(--spacing-sm);
+            border: none;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-to-cart {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        .add-to-cart:hover {
+            opacity: 0.9;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .cart-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow-medium);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+        
+        .cart-float:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .filter-sidebar {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+        }
+        
+        .filter-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .filter-group h3 {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .filter-option input {
+            margin-right: var(--spacing-sm);
+        }
+        
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .price-range input {
+            width: 80px;
+            padding: var(--spacing-xs);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+        }
+        
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        @media (max-width: 768px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-sidebar {
+                order: 2;
+            }
+            
+            .products-container {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>轻食圈</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="modern_app.html#home">首页</a></li>
+                        <li><a href="modern_app.html#recipes">食谱</a></li>
+                        <li><a href="modern_app.html#community">社区</a></li>
+                        <li><a href="shop.html" class="active">商城</a></li>
+                        <li><a href="about.html">关于</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button id="loginBtn" class="btn btn-outline">登录</button>
+                    <button id="registerBtn" class="btn">注册</button>
+                    <div id="userInfo" style="display: none;">
+                        <div class="user-menu">
+                            <div class="user-menu-header">
+                                <div class="user-menu-avatar">U</div>
+                                <span id="username">用户名</span>
+                                <span class="user-menu-arrow">▼</span>
+                            </div>
+                            <div class="user-menu-dropdown">
+                                <a href="#profile">个人资料</a>
+                                <a href="#settings">设置</a>
+                                <a href="#orders">我的订单</a>
+                                <a href="#logout">退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="shop-hero">
+            <h1>轻食商城</h1>
+            <p>精选优质轻食食材和健康食品，一站式购买，轻松开启健康生活</p>
+            <div class="search-bar">
+                <input type="text" placeholder="搜索您需要的轻食食材..." id="searchInput">
+                <button id="searchBtn">搜索</button>
+            </div>
+        </div>
+        
+        <div class="categories">
+            <div class="category active" data-category="all">全部</div>
+            <div class="category" data-category="vegetables">新鲜蔬菜</div>
+            <div class="category" data-category="fruits">时令水果</div>
+            <div class="category" data-category="grains">全谷物</div>
+            <div class="category" data-category="proteins">优质蛋白</div>
+            <div class="category" data-category="dairy">乳制品</div>
+            <div class="category" data-category="nuts">坚果种子</div>
+            <div class="category" data-category="seasoning">调味品</div>
+            <div class="category" data-category="snacks">健康零食</div>
+        </div>
+        
+        <div class="shop-layout">
+            <aside class="filter-sidebar">
+                <div class="filter-group">
+                    <h3>价格区间</h3>
+                    <div class="price-range">
+                        <input type="number" id="minPrice" placeholder="最低价">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" placeholder="最高价">
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: var(--spacing-sm);">应用筛选</button>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>品牌</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="brand1">
+                        <label for="brand1">轻食优选</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="brand2">
+                        <label for="brand2">有机农场</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="brand3">
+                        <label for="brand3">健康生活</label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>特殊需求</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="organic">
+                        <label for="organic">有机认证</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="glutenFree">
+                        <label for="glutenFree">无麸质</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="vegan">
+                        <label for="vegan">纯素</label>
+                    </div>
+                </div>
+            </aside>
+            
+            <div class="products-container">
+                <div class="products-grid" id="productsGrid">
+                    <!-- 产品卡片将通过JavaScript动态加载 -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- 分页按钮将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div class="cart-float" id="cartFloat">
+        🛒
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>轻食圈</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">致力于推广健康轻食生活方式，让更多人享受健康美食带来的快乐。</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📱</a>
+                        <a href="#" class="social-icon">💬</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="modern_app.html#home">首页</a></li>
+                        <li><a href="modern_app.html#recipes">食谱</a></li>
+                        <li><a href="modern_app.html#community">社区</a></li>
+                        <li><a href="shop.html">商城</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助中心</h3>
+                    <ul>
+                        <li><a href="#faq">常见问题</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#privacy">隐私政策</a></li>
+                        <li><a href="#terms">使用条款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>订阅我们</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">订阅获取最新轻食资讯和独家优惠</p>
+                    <form style="display: flex;">
+                        <input type="email" placeholder="您的邮箱" class="form-control" style="border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1;">
+                        <button type="submit" class="btn" style="border-top-left-radius: 0; border-bottom-left-radius: 0; background: var(--primary-gradient);">订阅</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 轻食圈. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟产品数据
+        const productsData = [
+            {
+                id: 1,
+                name: "有机混合蔬菜沙拉",
+                description: "新鲜采摘的有机蔬菜，包括生菜、紫甘蓝、胡萝卜、黄瓜等，洗净切好，开袋即食。",
+                price: 18.9,
+                originalPrice: 25.9,
+                image: "https://picsum.photos/seed/product1/400/300.jpg",
+                category: "vegetables",
+                rating: 4.8,
+                ratingCount: 126,
+                brand: "轻食优选",
+                organic: true,
+                glutenFree: true,
+                vegan: true
+            },
+            {
+                id: 2,
+                name: "进口牛油果",
+                description: "来自墨西哥的优质牛油果，果肉细腻，营养丰富，适合制作沙拉、三明治或直接食用。",
+                price: 12.5,
+                originalPrice: 15.0,
+                image: "https://picsum.photos/seed/product2/400/300.jpg",
+                category: "fruits",
+                rating: 4.7,
+                ratingCount: 89,
+                brand: "有机农场",
+                organic: true,
+                glutenFree: true,
+                vegan: true
+            },
+            {
+                id: 3,
+                name: "全麦燕麦片",
+                description: "100%全麦燕麦片，富含膳食纤维，可制作燕麦粥、能量棒或加入酸奶中食用。",
+                price: 22.8,
+                originalPrice: 28.0,
+                image: "https://picsum.photos/seed/product3/400/300.jpg",
+                category: "grains",
+                rating: 4.9,
+                ratingCount: 203,
+                brand: "健康生活",
+                organic: false,
+                glutenFree: false,
+                vegan: true
+            },
+            {
+                id: 4,
+                name: "低脂鸡胸肉",
+                description: "精选优质鸡胸肉，低脂高蛋白，适合健身人群，可煎、烤或煮食。",
+                price: 35.9,
+                originalPrice: 42.0,
+                image: "https://picsum.photos/seed/product4/400/300.jpg",
+                category: "proteins",
+                rating: 4.6,
+                ratingCount: 167,
+                brand: "轻食优选",
+                organic: false,
+                glutenFree: true,
+                vegan: false
+            },
+            {
+                id: 5,
+                name: "希腊酸奶",
+                description: "高蛋白低脂希腊酸奶，口感浓郁，可搭配水果、坚果或作为沙拉酱使用。",
+                price: 15.9,
+                originalPrice: 19.9,
+                image: "https://picsum.photos/seed/product5/400/300.jpg",
+                category: "dairy",
+                rating: 4.7,
+                ratingCount: 145,
+                brand: "健康生活",
+                organic: false,
+                glutenFree: true,
+                vegan: false
+            },
+            {
+                id: 6,
+                name: "混合坚果礼盒",
+                description: "精选多种坚果，包括杏仁、核桃、腰果、开心果等，富含健康脂肪和蛋白质。",
+                price: 58.0,
+                originalPrice: 68.0,
+                image: "https://picsum.photos/seed/product6/400/300.jpg",
+                category: "nuts",
+                rating: 4.8,
+                ratingCount: 234,
+                brand: "轻食优选",
+                organic: true,
+                glutenFree: true,
+                vegan: true
+            },
+            {
+                id: 7,
+                name: "低卡沙拉酱",
+                description: "低脂低卡路里沙拉酱，多种口味可选，让您的沙拉更加美味。",
+                price: 16.9,
+                originalPrice: 20.0,
+                image: "https://picsum.photos/seed/product7/400/300.jpg",
+                category: "seasoning",
+                rating: 4.5,
+                ratingCount: 98,
+                brand: "健康生活",
+                organic: false,
+                glutenFree: true,
+                vegan: true
+            },
+            {
+                id: 8,
+                name: "果蔬脆片",
+                description: " freeze-dried水果和蔬菜脆片，保留营养，口感酥脆，是理想的健康零食。",
+                price: 26.8,
+                originalPrice: 32.0,
+                image: "https://picsum.photos/seed/product8/400/300.jpg",
+                category: "snacks",
+                rating: 4.6,
+                ratingCount: 112,
+                brand: "有机农场",
+                organic: true,
+                glutenFree: true,
+                vegan: true
+            }
+        ];
+
+        // 当前页面和筛选条件
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let currentCategory = 'all';
+        let filteredProducts = [...productsData];
+        let cartItems = 0;
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            renderPagination();
+            setupEventListeners();
+            
+            // 用户菜单功能
+            const userMenu = document.querySelector('.user-menu');
+            const userMenuDropdown = document.querySelector('.user-menu-dropdown');
+            
+            if (userMenu) {
+                userMenu.addEventListener('click', function() {
+                    userMenuDropdown.style.display = userMenuDropdown.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+        });
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 分类筛选
+            document.querySelectorAll('.category').forEach(category => {
+                category.addEventListener('click', function() {
+                    document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    filterProducts();
+                });
+            });
+            
+            // 搜索功能
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                filterProducts(searchTerm);
+            });
+            
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    const searchTerm = this.value.toLowerCase();
+                    filterProducts(searchTerm);
+                }
+            });
+            
+            // 价格筛选
+            document.querySelector('.filter-group button').addEventListener('click', function() {
+                const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+                const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+                filterProducts('', minPrice, maxPrice);
+            });
+            
+            // 购物车悬浮按钮
+            document.getElementById('cartFloat').addEventListener('click', function() {
+                alert('购物车功能开发中...');
+            });
+        }
+
+        // 筛选产品
+        function filterProducts(searchTerm = '', minPrice = 0, maxPrice = Infinity) {
+            filteredProducts = productsData.filter(product => {
+                const matchCategory = currentCategory === 'all' || product.category === currentCategory;
+                const matchSearch = searchTerm === '' || product.name.toLowerCase().includes(searchTerm) || 
+                                  product.description.toLowerCase().includes(searchTerm);
+                const matchPrice = product.price >= minPrice && product.price <= maxPrice;
+                
+                return matchCategory && matchSearch && matchPrice;
+            });
+            
+            currentPage = 1;
+            renderProducts();
+            renderPagination();
+        }
+
+        // 渲染产品列表
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+            
+            if (productsToShow.length === 0) {
+                productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: var(--spacing-xl);">没有找到符合条件的产品</p>';
+                return;
+            }
+            
+            productsGrid.innerHTML = productsToShow.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">
+                            <div class="stars">${generateStars(product.rating)}</div>
+                            <span class="rating-count">(${product.ratingCount})</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-current">¥${product.price}</span>
+                            <span class="price-original">¥${product.originalPrice}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染分页
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // 上一页
+            if (currentPage > 1) {
+                paginationHTML += `<div class="page-btn" onclick="changePage(${currentPage - 1})">‹</div>`;
+            }
+            
+            // 页码
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    paginationHTML += `<div class="page-btn active">${i}</div>`;
+                } else {
+                    paginationHTML += `<div class="page-btn" onclick="changePage(${i})">${i}</div>`;
+                }
+            }
+            
+            // 下一页
+            if (currentPage < totalPages) {
+                paginationHTML += `<div class="page-btn" onclick="changePage(${currentPage + 1})">›</div>`;
+            }
+            
+            pagination.innerHTML = paginationHTML;
+        }
+
+        // 生成星级评分
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let starsHTML = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '★';
+            }
+            
+            if (hasHalfStar) {
+                starsHTML += '☆';
+            }
+            
+            return starsHTML;
+        }
+
+        // 切换页面
+        function changePage(page) {
+            currentPage = page;
+            renderProducts();
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 添加到购物车
+        function addToCart(productId) {
+            cartItems++;
+            document.getElementById('cartCount').textContent = cartItems;
+            
+            // 显示添加成功提示
+            const product = productsData.find(p => p.id === productId);
+            showNotification(`"${product.name}" 已添加到购物车`);
+        }
+
+        // 显示通知
+        function showNotification(message) {
+            // 创建通知元素
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = 'var(--primary-color)';
+            notification.style.color = 'white';
+            notification.style.padding = 'var(--spacing-md)';
+            notification.style.borderRadius = 'var(--border-radius-md)';
+            notification.style.boxShadow = 'var(--shadow-medium)';
+            notification.style.zIndex = '1000';
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateY(-20px)';
+            notification.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            
+            document.body.appendChild(notification);
+            
+            // 显示通知
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateY(0)';
+            }, 100);
+            
+            // 3秒后隐藏通知
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(-20px)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

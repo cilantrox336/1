@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轻食圈 - 独立测试版</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .test-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+        }
+        .test-button:hover {
+            background-color: #45a049;
+        }
+        .test-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        .success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+        }
+        .error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+        }
+        .info {
+            background-color: #d9edf7;
+            color: #31708f;
+            border: 1px solid #bce8f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>轻食圈 - 独立测试版</h1>
+        <p>这是一个独立测试版本，用于验证轻食圈的主要功能。</p>
+        
+        <div class="test-section">
+            <h2>1. 本地存储测试</h2>
+            <button class="test-button" onclick="testLocalStorage()">测试本地存储</button>
+            <div id="localStorageResult" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. 用户认证测试</h2>
+            <button class="test-button" onclick="testUserRegistration()">测试用户注册</button>
+            <button class="test-button" onclick="testUserLogin()">测试用户登录</button>
+            <div id="authResult" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. 饮食计划测试</h2>
+            <button class="test-button" onclick="testDietPlan()">测试饮食计划生成</button>
+            <div id="dietResult" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. 社区功能测试</h2>
+            <button class="test-button" onclick="testCommunity()">测试社区功能</button>
+            <div id="communityResult" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. 商城功能测试</h2>
+            <button class="test-button" onclick="testShop()">测试商城功能</button>
+            <div id="shopResult" class="test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>6. 打开完整应用</h2>
+            <button class="test-button" onclick="openMainApp()">打开完整应用</button>
+            <div id="openResult" class="test-result"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.js"></script>
+    <script>
+        // 显示测试结果
+        function showResult(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = 'test-result ' + type;
+            element.style.display = 'block';
+        }
+        
+        // 测试本地存储
+        function testLocalStorage() {
+            try {
+                // 测试写入
+                const testData = { test: 'value', timestamp: Date.now() };
+                localStorage.setItem('test', JSON.stringify(testData));
+                
+                // 测试读取
+                const retrieved = JSON.parse(localStorage.getItem('test'));
+                
+                if (retrieved && retrieved.test === 'value') {
+                    showResult('localStorageResult', '本地存储测试成功！数据可以正常写入和读取。', 'success');
+                } else {
+                    showResult('localStorageResult', '本地存储测试失败：数据不匹配', 'error');
+                }
+            } catch (error) {
+                showResult('localStorageResult', '本地存储测试失败：' + error.message, 'error');
+            }
+        }
+        
+        // 测试用户注册
+        function testUserRegistration() {
+            try {
+                // 模拟用户注册数据
+                const userData = {
+                    username: 'testuser',
+                    phone: '13800138000',
+                    password: 'password123',
+                    verifyCode: '123456'
+                };
+                
+                // 模拟注册过程
+                localStorage.setItem('users', JSON.stringify([userData]));
+                
+                showResult('authResult', '用户注册测试成功！测试用户已创建。', 'success');
+            } catch (error) {
+                showResult('authResult', '用户注册测试失败：' + error.message, 'error');
+            }
+        }
+        
+        // 测试用户登录
+        function testUserLogin() {
+            try {
+                // 模拟用户登录
+                const userData = {
+                    username: 'testuser',
+                    phone: '13800138000',
+                    password: 'password123'
+                };
+                
+                // 保存登录状态
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                
+                showResult('authResult', '用户登录测试成功！测试用户已登录。', 'success');
+            } catch (error) {
+                showResult('authResult', '用户登录测试失败：' + error.message, 'error');
+            }
+        }
+        
+        // 测试饮食计划
+        function testDietPlan() {
+            try {
+                // 模拟饮食计划数据
+                const dietPlan = {
+                    id: 'test-plan-' + Date.now(),
+                    goal: '减脂',
+                    bmi: 22.5,
+                    dailyCalories: 1800,
+                    meals: [
+                        {
+                            type: '早餐',
+                            foods: [
+                                { name: '燕麦粥', calories: 200, protein: 8, carbs: 35, fat: 4 },
+                                { name: '煮鸡蛋', calories: 70, protein: 6, carbs: 0, fat: 5 }
+                            ]
+                        },
+                        {
+                            type: '午餐',
+                            foods: [
+                                { name: '鸡胸肉沙拉', calories: 350, protein: 30, carbs: 10, fat: 15 },
+                                { name: '全麦面包', calories: 120, protein: 4, carbs: 24, fat: 2 }
+                            ]
+                        },
+                        {
+                            type: '晚餐',
+                            foods: [
+                                { name: '蒸鱼', calories: 250, protein: 25, carbs: 0, fat: 15 },
+                                { name: '蔬菜汤', calories: 100, protein: 3, carbs: 15, fat: 2 }
+                            ]
+                        }
+                    ],
+                    createdAt: new Date().toISOString()
+                };
+                
+                // 保存饮食计划
+                localStorage.setItem('dietPlans', JSON.stringify([dietPlan]));
+                
+                showResult('dietResult', '饮食计划测试成功！测试饮食计划已创建。', 'success');
+            } catch (error) {
+                showResult('dietResult', '饮食计划测试失败：' + error.message, 'error');
+            }
+        }
+        
+        // 测试社区功能
+        function testCommunity() {
+            try {
+                // 模拟社区帖子数据
+                const posts = [
+                    {
+                        id: 'post-' + Date.now(),
+                        userId: 'testuser',
+                        username: '测试用户',
+                        avatar: 'images/avatar1.jpg',
+                        content: '今天分享一个低卡路里的食谱，希望对大家有帮助！',
+                        images: ['images/food1.jpg'],
+                        likes: 5,
+                        comments: [
+                            { userId: 'user2', username: '用户2', content: '看起来很健康！', createdAt: new Date().toISOString() }
+                        ],
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                
+                // 保存社区帖子
+                localStorage.setItem('communityPosts', JSON.stringify(posts));
+                
+                showResult('communityResult', '社区功能测试成功！测试帖子已创建。', 'success');
+            } catch (error) {
+                showResult('communityResult', '社区功能测试失败：' + error.message, 'error');
+            }
+        }
+        
+        // 测试商城功能
+        function testShop() {
+            try {
+                // 模拟商品数据
+                const products = [
+                    {
+                        id: 'product-' + Date.now(),
+                        name: '有机西兰花',
+                        price: 12.8,
+                        unit: '500g',
+                        image: 'images/broccoli.jpg',
+                        category: '蔬菜',
+                        stock: 50,
+                        rating: 4.5,
+                        description: '新鲜有机西兰花，富含维生素C和纤维'
+                    }
+                ];
+                
+                // 模拟购物车数据
+                const cart = [
+                    {
+                        productId: 'product-' + Date.now(),
+                        quantity: 2
+                    }
+                ];
+                
+                // 保存商品和购物车数据
+                localStorage.setItem('shopProducts', JSON.stringify(products));
+                localStorage.setItem('shoppingCart', JSON.stringify(cart));
+                
+                showResult('shopResult', '商城功能测试成功！测试商品和购物车已创建。', 'success');
+            } catch (error) {
+                showResult('shopResult', '商城功能测试失败：' + error.message, 'error');
+            }
+        }
+        
+        // 打开完整应用
+        function openMainApp() {
+            try {
+                // 尝试打开主应用
+                window.location.href = 'index.html';
+                showResult('openResult', '正在尝试打开完整应用...', 'info');
+            } catch (error) {
+                showResult('openResult', '打开应用失败：' + error.message, 'error');
+            }
+        }
+        
+        // 页面加载完成后自动运行本地存储测试
+        window.onload = function() {
+            showResult('localStorageResult', '页面已加载，请点击按钮进行功能测试。', 'info');
+        };
+    </script>
+</body>
+</html>

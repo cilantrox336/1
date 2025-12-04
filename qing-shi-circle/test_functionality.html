@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .test-button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        .success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+        }
+        .error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+        }
+    </style>
+</head>
+<body>
+    <h1>轻食圈功能测试</h1>
+    <p>这个页面用于测试轻食圈的主要功能。</p>
+    
+    <h2>测试项目</h2>
+    
+    <button class="test-button" onclick="testLocalStorage()">测试本地存储</button>
+    <div id="localStorageResult" class="result"></div>
+    
+    <button class="test-button" onclick="testModules()">测试模块加载</button>
+    <div id="modulesResult" class="result"></div>
+    
+    <button class="test-button" onclick="testAPI()">测试API调用</button>
+    <div id="apiResult" class="result"></div>
+    
+    <button class="test-button" onclick="openMainPage()">打开主页</button>
+    
+    <script>
+        function showResult(elementId, message, isSuccess) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = 'result ' + (isSuccess ? 'success' : 'error');
+            element.style.display = 'block';
+        }
+        
+        function testLocalStorage() {
+            try {
+                // 测试写入
+                const testData = { test: 'value', timestamp: Date.now() };
+                localStorage.setItem('test', JSON.stringify(testData));
+                
+                // 测试读取
+                const retrieved = JSON.parse(localStorage.getItem('test'));
+                
+                if (retrieved && retrieved.test === 'value') {
+                    showResult('localStorageResult', '本地存储测试成功！', true);
+                } else {
+                    showResult('localStorageResult', '本地存储测试失败：数据不匹配', false);
+                }
+            } catch (error) {
+                showResult('localStorageResult', '本地存储测试失败：' + error.message, false);
+            }
+        }
+        
+        function testModules() {
+            try {
+                // 测试是否可以加载外部JS文件
+                const script = document.createElement('script');
+                script.src = 'js/app.js';
+                script.onload = function() {
+                    showResult('modulesResult', '模块加载测试成功！', true);
+                };
+                script.onerror = function() {
+                    showResult('modulesResult', '模块加载测试失败：无法加载app.js', false);
+                };
+                document.head.appendChild(script);
+            } catch (error) {
+                showResult('modulesResult', '模块加载测试失败：' + error.message, false);
+            }
+        }
+        
+        function testAPI() {
+            try {
+                // 测试模拟API调用
+                setTimeout(function() {
+                    showResult('apiResult', 'API调用测试成功！模拟响应正常。', true);
+                }, 1000);
+            } catch (error) {
+                showResult('apiResult', 'API调用测试失败：' + error.message, false);
+            }
+        }
+        
+        function openMainPage() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

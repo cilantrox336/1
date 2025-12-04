@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食谱详情 - 轻食圈</title>
+    <link rel="stylesheet" href="css/modern_style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@4.24.8/dist/antd.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 额外的内联样式用于覆盖Ant Design默认样式 */
+        .ant-btn-primary {
+            background: var(--primary-gradient) !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3) !important;
+        }
+        
+        .ant-btn-primary:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(46, 204, 113, 0.4) !important;
+        }
+        
+        .recipe-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .recipe-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .recipe-image img {
+            width: 100%;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .recipe-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .nutrition-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .nutrition-item {
+            background-color: var(--bg-light);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            text-align: center;
+        }
+        
+        .nutrition-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .nutrition-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-xs);
+        }
+        
+        .ingredients-list {
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .steps-list {
+            counter-reset: step-counter;
+        }
+        
+        .step-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .step-item:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .related-recipes {
+            margin-top: var(--spacing-xl);
+        }
+        
+        .related-recipes h3 {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .related-recipe-card {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            background-color: var(--bg-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .related-recipe-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .related-recipe-image {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--border-radius-md);
+            object-fit: cover;
+        }
+        
+        .related-recipe-info {
+            flex: 1;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-button:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>轻食圈</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="modern_app.html#home">首页</a></li>
+                        <li><a href="modern_app.html#recipes">食谱</a></li>
+                        <li><a href="modern_app.html#community">社区</a></li>
+                        <li><a href="shop.html">商城</a></li>
+                        <li><a href="about.html">关于</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button id="loginBtn" class="btn btn-outline">登录</button>
+                    <button id="registerBtn" class="btn">注册</button>
+                    <div id="userInfo" style="display: none;">
+                        <div class="user-menu">
+                            <div class="user-menu-header">
+                                <div class="user-menu-avatar">U</div>
+                                <span id="username">用户名</span>
+                                <span class="user-menu-arrow">▼</span>
+                            </div>
+                            <div class="user-menu-dropdown">
+                                <a href="#profile">个人资料</a>
+                                <a href="#settings">设置</a>
+                                <a href="#orders">我的订单</a>
+                                <a href="#logout">退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="modern_app.html#recipes" class="back-button">
+            ← 返回食谱列表
+        </a>
+        
+        <div id="recipeDetail">
+            <!-- 食谱详情内容将通过JavaScript动态加载 -->
+        </div>
+        
+        <div class="related-recipes">
+            <h3>相关食谱</h3>
+            <div id="relatedRecipesList">
+                <!-- 相关食谱将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>轻食圈</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">致力于推广健康轻食生活方式，让更多人享受健康美食带来的快乐。</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📱</a>
+                        <a href="#" class="social-icon">💬</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="modern_app.html#home">首页</a></li>
+                        <li><a href="modern_app.html#recipes">食谱</a></li>
+                        <li><a href="modern_app.html#community">社区</a></li>
+                        <li><a href="shop.html">商城</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助中心</h3>
+                    <ul>
+                        <li><a href="#faq">常见问题</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#privacy">隐私政策</a></li>
+                        <li><a href="#terms">使用条款</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>订阅我们</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: var(--spacing-md);">订阅获取最新轻食资讯和独家优惠</p>
+                    <form style="display: flex;">
+                        <input type="email" placeholder="您的邮箱" class="form-control" style="border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1;">
+                        <button type="submit" class="btn" style="border-top-left-radius: 0; border-bottom-left-radius: 0; background: var(--primary-gradient);">订阅</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 轻食圈. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟食谱数据
+        const recipesData = {
+            "彩虹沙拉": {
+                name: "彩虹沙拉",
+                image: "https://picsum.photos/seed/salad1/600/400.jpg",
+                description: "色彩缤纷的蔬菜搭配特制酱汁，清爽可口，营养满分",
+                prepTime: "15分钟",
+                cookTime: "0分钟",
+                servings: "2人份",
+                difficulty: "简单",
+                nutrition: {
+                    calories: 120,
+                    protein: 4,
+                    carbs: 12,
+                    fat: 6
+                },
+                ingredients: [
+                    { name: "生菜", amount: "100克" },
+                    { name: "小番茄", amount: "150克" },
+                    { name: "黄瓜", amount: "1根" },
+                    { name: "紫甘蓝", amount: "50克" },
+                    { name: "胡萝卜", amount: "1根" },
+                    { name: "橄榄油", amount: "1汤匙" },
+                    { name: "柠檬汁", amount: "1汤匙" },
+                    { name: "蜂蜜", amount: "1茶匙" },
+                    { name: "盐和黑胡椒", amount: "适量" }
+                ],
+                steps: [
+                    "将生菜洗净撕成小块，小番茄对半切开，黄瓜切片，紫甘蓝切丝，胡萝卜刨丝。",
+                    "将所有蔬菜放入大碗中，轻轻拌匀。",
+                    "在小碗中混合橄榄油、柠檬汁、蜂蜜、盐和黑胡椒，制成沙拉酱。",
+                    "将沙拉酱均匀地淋在蔬菜上，轻轻拌匀即可享用。"
+                ]
+            },
+            "全麦鸡肉卷": {
+                name: "全麦鸡肉卷",
+                image: "https://picsum.photos/seed/wrap1/600/400.jpg",
+                description: "低脂高蛋白的全麦鸡肉卷，饱腹感强，适合健身人群",
+                prepTime: "20分钟",
+                cookTime: "15分钟",
+                servings: "2人份",
+                difficulty: "中等",
+                nutrition: {
+                    calories: 280,
+                    protein: 25,
+                    carbs: 30,
+                    fat: 8
+                },
+                ingredients: [
+                    { name: "全麦薄饼", amount: "2张" },
+                    { name: "鸡胸肉", amount: "200克" },
+                    { name: "生菜", amount: "50克" },
+                    { name: "番茄", amount: "1个" },
+                    { name: "黄瓜", amount: "半根" },
+                    { name: "酸奶", amount: "2汤匙" },
+                    { name: "芥末酱", amount: "1茶匙" },
+                    { name: "柠檬汁", amount: "1茶匙" },
+                    { name: "盐和黑胡椒", amount: "适量" }
+                ],
+                steps: [
+                    "鸡胸肉洗净，用盐和黑胡椒腌制10分钟。",
+                    "平底锅刷少量油，中火煎鸡胸肉至两面金黄，熟透后切成条状。",
+                    "生菜洗净撕成小块，番茄和黄瓜切片。",
+                    "在碗中混合酸奶、芥末酱和柠檬汁，制成酱汁。",
+                    "全麦薄饼平铺，依次放入生菜、番茄、黄瓜和鸡肉条，淋上酱汁。",
+                    "将薄饼卷起，用保鲜膜包裹定型5分钟后切开即可。"
+                ]
+            },
+            "绿色能量果昔": {
+                name: "绿色能量果昔",
+                image: "https://picsum.photos/seed/smoothie1/600/400.jpg",
+                description: "菠菜、香蕉、牛油果等天然食材打造的营养果昔，活力满满",
+                prepTime: "5分钟",
+                cookTime: "0分钟",
+                servings: "1人份",
+                difficulty: "简单",
+                nutrition: {
+                    calories: 180,
+                    protein: 6,
+                    carbs: 28,
+                    fat: 7
+                },
+                ingredients: [
+                    { name: "菠菜", amount: "50克" },
+                    { name: "香蕉", amount: "1根" },
+                    { name: "牛油果", amount: "半个" },
+                    { name: "苹果", amount: "半个" },
+                    { name: "杏仁奶", amount: "200毫升" },
+                    { name: "奇亚籽", amount: "1汤匙" },
+                    { name: "蜂蜜", amount: "1茶匙（可选）" }
+                ],
+                steps: [
+                    "菠菜洗净，香蕉去皮切段，牛油果去皮去核切块，苹果去核切块。",
+                    "将所有水果和菠菜放入搅拌机中。",
+                    "加入杏仁奶和奇亚籽。",
+                    "如果喜欢甜一点，可以加入适量蜂蜜。",
+                    "高速搅拌至顺滑，倒入杯中即可享用。"
+                ]
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取食谱名称参数
+            const recipeName = getUrlParameter('recipe') || '彩虹沙拉';
+            const recipe = recipesData[recipeName];
+            
+            if (recipe) {
+                renderRecipeDetail(recipe);
+                renderRelatedRecipes(recipeName);
+            } else {
+                document.getElementById('recipeDetail').innerHTML = '<p>未找到该食谱</p>';
+            }
+            
+            // 用户菜单功能
+            const userMenu = document.querySelector('.user-menu');
+            const userMenuDropdown = document.querySelector('.user-menu-dropdown');
+            
+            if (userMenu) {
+                userMenu.addEventListener('click', function() {
+                    userMenuDropdown.style.display = userMenuDropdown.style.display === 'block' ? 'none' : 'block';
+                });
+            }
+        });
+
+        // 渲染食谱详情
+        function renderRecipeDetail(recipe) {
+            const recipeDetailElement = document.getElementById('recipeDetail');
+            
+            recipeDetailElement.innerHTML = `
+                <div class="recipe-detail">
+                    <div class="recipe-image">
+                        <img src="${recipe.image}" alt="${recipe.name}">
+                    </div>
+                    <div class="recipe-info">
+                        <h1>${recipe.name}</h1>
+                        <p>${recipe.description}</p>
+                        
+                        <div style="display: flex; gap: var(--spacing-md); margin: var(--spacing-lg) 0;">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                                <span>⏱️</span>
+                                <span>准备时间: ${recipe.prepTime}</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                                <span>🔥</span>
+                                <span>烹饪时间: ${recipe.cookTime}</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                                <span>🍽️</span>
+                                <span>份量: ${recipe.servings}</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                                <span>📊</span>
+                                <span>难度: ${recipe.difficulty}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="nutrition-info">
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${recipe.nutrition.calories}</div>
+                                <div class="nutrition-label">卡路里</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${recipe.nutrition.protein}g</div>
+                                <div class="nutrition-label">蛋白质</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${recipe.nutrition.carbs}g</div>
+                                <div class="nutrition-label">碳水化合物</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-value">${recipe.nutrition.fat}g</div>
+                                <div class="nutrition-label">脂肪</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredients-list">
+                            <h3>食材清单</h3>
+                            ${recipe.ingredients.map(ingredient => `
+                                <div class="ingredient-item">
+                                    <span>${ingredient.name}</span>
+                                    <span>${ingredient.amount}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="steps-list">
+                            <h3>制作步骤</h3>
+                            ${recipe.steps.map(step => `
+                                <div class="step-item">
+                                    <p>${step}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-xl);">
+                            <button class="btn btn-outline">分享食谱</button>
+                            <button class="btn btn-outline">打印食谱</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 渲染相关食谱
+        function renderRelatedRecipes(currentRecipeName) {
+            const relatedRecipesElement = document.getElementById('relatedRecipesList');
+            const relatedRecipes = Object.keys(recipesData).filter(name => name !== currentRecipeName);
+            
+            relatedRecipesElement.innerHTML = relatedRecipes.map(recipeName => {
+                const recipe = recipesData[recipeName];
+                return `
+                    <div class="related-recipe-card" onclick="window.location.href='recipe-detail.html?recipe=${encodeURIComponent(recipeName)}'">
+                        <img src="${recipe.image}" alt="${recipe.name}" class="related-recipe-image">
+                        <div class="related-recipe-info">
+                            <h4>${recipe.name}</h4>
+                            <p>${recipe.description}</p>
+                            <div style="display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                                <span>⏱️ ${recipe.prepTime}</span>
+                                <span>🔥 ${recipe.cookTime}</span>
+                                <span>📊 ${recipe.difficulty}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
